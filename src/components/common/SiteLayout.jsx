@@ -11,6 +11,7 @@ import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import { ViewTransitions } from "next-view-transitions";
 import GlobalImgReveal from "../animation/GlobalImgReveal";
 import GlobalParaReveal from "../animation/GlobalParaReveal";
+import GlobalCardReveal from "../animation/GlobalCardReveal";
 import HeadingAnimation from "../animation/HeadingAnimation";
 import PageTransition from "./PageTransition";
 
@@ -49,6 +50,7 @@ export default function SiteLayout({ children }) {
       <GlobalImgReveal/>
       <GlobalParaReveal/>
       <HeadingAnimation/>
+      <GlobalCardReveal/>
       <PageTransition/>
       <LenisScroll>
         <header>

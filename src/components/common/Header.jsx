@@ -11,6 +11,9 @@ import Button from './Button';
 import { Link } from 'next-view-transitions';
 import { hasNavigated, heroIntroDone } from './PageTransition';
 
+// Pages that open with a full-width photo or video behind the header
+const heroPages = ["/", "/about/company"];
+
 // ─── Recent Insights Sidebar ────────────────────────────────────────────────
 const RecentInsightsSidebar = () => (
   <div data-panel-item className="p-5 w-full md:w-120 shrink-0 bg-[#F7F8FF]  rounded-2xl">
@@ -105,8 +108,8 @@ const Header = () => {
   // A white sheet (desktop dropdown or mobile menu) sits behind the nav, so the bar itself stays clear
   const isSheetOpen = hasDropdown || isMobileMenuOpen;
 
-  // Transparent over the home hero video; solid once scrolled, on other pages, or with a sheet open
-  const isSolid = pathname !== "/" || isScrolled || isSheetOpen;
+  // Transparent over a page's hero; solid once scrolled, on other pages, or with a sheet open
+  const isSolid = !heroPages.includes(pathname) || isScrolled || isSheetOpen;
 
   // The sheets start at the top of the viewport, so their content clears the nav
   const sheetOffset = "h-header";
@@ -256,6 +259,8 @@ const Header = () => {
               <nav className="col-span-6 hidden md:flex space-x-5 justify-center items-center">
                 {navItems.map((navItem, index) => {
                   const isActive = activeDropdown === index;
+                  // The current page sits in this menu, so its label stays green
+                  const isCurrent = navItem.items?.some((item) => item.href === pathname);
 
                   // Simple link (no dropdown)
                   if (!navItem.items) {
@@ -274,7 +279,7 @@ const Header = () => {
                   return (
                     <div
                       key={index}
-                      className={`relative flex items-center p-1 px-2 rounded-md  cursor-pointer border border-transparent transition-colors ${isActive ? "text-[#00689F] bg-[#F7F8FF] border-[#00689F20]!" : isSolid ? "text-[#7A7A7A] hover:text-black" : "text-white"
+                      className={`relative flex items-center p-1 px-2 rounded-md  cursor-pointer border border-transparent transition-colors ${isActive ? "text-[#00689F] bg-[#F7F8FF] border-[#00689F20]!" : isCurrent ? "text-[#86B039]" : isSolid ? "text-[#7A7A7A] hover:text-black" : "text-white"
                         }`}
                       onMouseEnter={() => openDropdown(index)}
                     >
@@ -288,9 +293,9 @@ const Header = () => {
                 })}
               </nav>
 
-              {/* Contact Button: solid white over the video, solid blue once the header is white */}
+              {/* Contact Button: solid white over the home video, outlined over photo banners, solid blue once the header is white */}
               <div className="col-span-3 hidden md:flex items-center justify-end">
-                <Button theme={isSolid ? "solid" : "light"} label="Get In Touch" href="/contact" />
+                <Button theme={isSolid ? "solid" : pathname === "/" ? "light" : "transparent"} label="Get In Touch" href="/contact" />
               </div>
 
               {/* Mobile Menu Toggle */}

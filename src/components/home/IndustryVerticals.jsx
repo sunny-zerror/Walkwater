@@ -19,7 +19,7 @@ const data = [
   {
     id: 1,
     title: "Industrial, Energy & Process",
-    desc: "Leaders for manufacturing, automotive, aerospace and defense, energy, process and infrastructure businesses, where operations are complex and the stakes are high.",
+    desc: "Expertise finds leaders who drive change and ensure growth.",
     video: "/videos/verticals/industry.mp4",
     poster: "/videos/verticals/posters/industry.jpg",
     links: verticalLinks,
@@ -28,7 +28,7 @@ const data = [
   {
     id: 2,
     title: "Technology & Digital",
-    desc: "Leaders for technology companies and digital businesses, and for the transformation roles that established organizations now depend on.",
+    desc: "Finding exceptional talent to accelerate business transformation.",
     video: "/videos/verticals/technology.mp4",
     poster: "/videos/verticals/posters/technology.jpg",
     links: verticalLinks,
@@ -37,7 +37,7 @@ const data = [
   {
     id: 3,
     title: "Consumer, Retail, Media & Services",
-    desc: "Leaders who understand the Indian consumer and can build brands, channels and businesses across consumer goods, retail, media and services.",
+    desc: "Helping brands find leaders who inspire growth and customer loyalty.",
     video: "/videos/verticals/retail.mp4",
     poster: "/videos/verticals/posters/retail.jpg",
     links: verticalLinks,
@@ -46,7 +46,7 @@ const data = [
   {
     id: 4,
     title: "Pharma, Healthcare & Life Sciences",
-    desc: "Leaders for pharmaceutical, healthcare and life sciences companies entering a decade of global integration, regulation and growth.",
+    desc: "Helping healthcare businesses build stronger leadership teams.",
     video: "/videos/verticals/pharma.mp4",
     poster: "/videos/verticals/posters/pharma.jpg",
     links: verticalLinks,
@@ -55,7 +55,7 @@ const data = [
   {
     id: 5,
     title: "Banking, Financial Services & Consulting",
-    desc: "Leaders for banks, financial institutions and consulting firms who can balance growth, risk and regulation.",
+    desc: "Connecting financial organizations with leaders who drive growth and innovation.",
     video: "/videos/verticals/business.mp4",
     poster: "/videos/verticals/posters/business.jpg",
     links: verticalLinks,
@@ -63,12 +63,12 @@ const data = [
   },
 ]
 
-// Dot marker that swaps for an arrow while its row is hovered; the link keeps its own hover
+// Green arrow badge that slides its arrow through while the row is hovered
 const LinkItem = ({ link, linkClassName }) => (
-  <li className="group/item flex items-center w-fit block gap-x-3">
-    <span className="relative size-3.5 shrink-0 center">
-      <span className="size-1.5 rounded-full bg-[#86B039] transition-all duration-200 group-hover/item:opacity-0 group-hover/item:scale-0"></span>
-      <RiArrowRightLine className="absolute inset-0 size-3.5 text-[#86B039] opacity-0 -translate-x-1 transition-all duration-200 group-hover/item:opacity-100 group-hover/item:translate-x-0" />
+  <li className="group/item flex items-center w-fit gap-x-3">
+    <span className="relative size-5 shrink-0 center overflow-hidden rounded-full bg-[#86B039] text-white">
+      <RiArrowRightLine size={12} className="transition-transform duration-300 group-hover/item:translate-x-[180%]" />
+      <RiArrowRightLine size={12} className="absolute -translate-x-[180%] transition-transform duration-300 group-hover/item:translate-x-0" />
     </span>
     <CustomLink href={link.href} label={link.label} className={linkClassName} />
   </li>
@@ -112,6 +112,9 @@ const IndustryVerticals = () => {
           );
         }
       });
+
+      // Hold on the last card, so it has fully landed before the section scrolls away
+      tl.to({}, { duration: 0.4 });
     });
 
     return () => mm.revert();
@@ -121,30 +124,28 @@ const IndustryVerticals = () => {
   return (
     <div ref={containerRef} className='relative md:h-[400vh] w-full'>
       {/* Desktop: one sticky screen. Top padding clears the fixed header, the bottom matches the side gutter,
-          and the stack takes whatever height is left */}
-      <div className=" container max-sm:px-0! relative w-full md:h-screen! flex flex-col gap-y-stack pt-section pb-[calc(var(--spacing-section)/2)] mb-[calc(var(--spacing-section)/2)] md:sticky! md:top-0">
-        <div className="max-sm:px-4 text-center space-y-title shrink-0">
-          <h2 data-heading-effect data-heading-start="top bottom" className="w-fit mx-auto leading-none text-[#00689F]">Industry Verticals</h2>
-          <p data-para-effect className="section-desc text-[#657882]">
-            Deep domain knowledge across five sectors, from industrials to financial services.
-          </p>
+          and the stack takes whatever height is left.
+          --u is 1rem, but shrinks on short screens (2.3% of the height), so text, gaps and the button always fit */}
+      <div className=" container max-sm:px-0! relative w-full md:h-svh! md:[--u:min(1rem,2.3svh)] flex flex-col gap-y-stack md:gap-y-[calc(1.75*var(--u))] pt-section md:pt-[calc(var(--spacing-header)+var(--u))] pb-[calc(var(--spacing-section)/2)] md:pb-[calc(2*var(--u))] mb-[calc(var(--spacing-section)/2)] md:sticky! md:top-0">
+        <div className="max-sm:px-4 text-center shrink-0">
+          <h2 data-heading-effect data-heading-start="top bottom" className="section-title md:text-[calc(3.5*var(--u))]! w-fit mx-auto text-[#00689F]">Industries We Serve</h2>
         </div>
 
         {/* DESKTOP STACK */}
-        <div className="flex-1 min-h-0 hidden md:block w-full relative overflow-hidden rounded-3xl">
+        <div data-card className="flex-1 min-h-0 hidden md:block w-full relative overflow-hidden rounded-3xl">
           {data.map((item, i) => (
-            <div key={i} style={i === 0 ? undefined : { zIndex: i }} className={` slide ${i === 0 ? "relative" : "absolute inset-x-0 top-full"} h-full p-8 lg:p-10 grid grid-cols-2 gap-x-10 lg:gap-x-16 bg-[#F7F8FF] border border-[#00689F20] rounded-3xl`}>
-              <div className={`min-h-0 flex flex-col gap-y-8 justify-between ${i % 2 === 0 ? "" : "order-2"}`}>
-                <div className="flex flex-col gap-y-5">
-                  <h3 className='  text-[#00689F]  '>{item.title}</h3>
-                  <p className='text-[#657882] leading-tight'>{item.desc}</p>
-                  <ul className="space-y-2">
+            <div key={i} style={i === 0 ? undefined : { zIndex: i }} className={` slide ${i === 0 ? "relative" : "absolute inset-x-0 top-full"} h-full p-[calc(2.25*var(--u))] grid grid-cols-2 gap-x-10 lg:gap-x-16 bg-[#F7F8FF] border border-[#00689F20] rounded-3xl`}>
+              <div className={`min-h-0 flex flex-col gap-y-[calc(1.25*var(--u))] justify-between ${i % 2 === 0 ? "" : "order-2"}`}>
+                <div className="flex flex-col gap-y-[var(--u)]">
+                  <h3 className='text-[calc(2.5*var(--u))]! text-[#00689F]'>{item.title}</h3>
+                  <p className='text-[calc(1.125*var(--u))] leading-snug text-[#657882]'>{item.desc}</p>
+                  <ul className="space-y-[calc(0.6*var(--u))]">
                     {item.links.map((link, j) => (
-                      <LinkItem key={j} link={link} linkClassName="text-[#00689F] font-medium hover:underline underline-offset-4" />
+                      <LinkItem key={j} link={link} linkClassName="text-[#00689F] text-[calc(1.25*var(--u))] leading-normal font-bold hover:underline underline-offset-4" />
                     ))}
                   </ul>
                 </div>
-                <Button label="Explore More" href={item.href} />
+                <Button label="Explore More" href={item.href} theme="green" size="lg" />
               </div>
               <div className="h-full min-h-0 relative overflow-hidden rounded-xl bg-[#E8EDF1]">
                 <AutoplayVideo poster={item.poster} className="w-full h-full object-cover">
@@ -161,6 +162,7 @@ const IndustryVerticals = () => {
             {data.map((item, i) => (
               <div
                 key={i}
+                data-card
                 className="snap-center shrink-0 w-[80vw] h-auto"
               >
                 <div className="bg-[#F7F8FF] border border-[#00689F20] rounded-2xl w-full h-full flex flex-col overflow-hidden">
@@ -174,10 +176,10 @@ const IndustryVerticals = () => {
                     <p className="text-[#657882]  leading-tight">{item.desc}</p>
                     <ul className="space-y-2">
                       {item.links.map((link, j) => (
-                        <LinkItem key={j} link={link} linkClassName="text-[#00689F] text-sm font-medium" />
+                        <LinkItem key={j} link={link} linkClassName="text-[#00689F] font-bold" />
                       ))}
                     </ul>
-                    <Button label="Explore More" href={item.href} className="mt-auto" />
+                    <Button label="Explore More" href={item.href} theme="green" className="mt-auto" />
                   </div>
                 </div>
               </div>

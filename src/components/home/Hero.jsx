@@ -231,7 +231,7 @@ const Hero = () => {
 
   return (
     <>
-      <div ref={loaderRef} className='PageTransition mona fixed inset-0 w-full h-svh z-1000 pointer-events-none overflow-hidden'>
+      <div ref={loaderRef} className='PageTransition fixed inset-0 w-full h-svh z-1000 pointer-events-none overflow-hidden'>
         {/* Logo first: a gradient wipe reveals it from left to right before the line */}
         <div className="absolute inset-0 flex items-center justify-center z-20 motion-reduce:hidden">
           <div

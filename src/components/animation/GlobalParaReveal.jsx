@@ -30,38 +30,42 @@ const GlobalParaReveal = () => {
         const split = new SplitText(el, {
           type: "lines",
           linesClass: "split-line",
+          // Lines are measured again whenever the text changes width (resize, rotation)
+          autoSplit: true,
+          onSplit: (self) => {
+
+            self.lines.forEach((line) => {
+
+              const wrapper = document.createElement("div")
+
+              wrapper.style.overflow = "hidden"
+
+              line.parentNode.insertBefore(wrapper, line)
+
+              wrapper.appendChild(line)
+            })
+
+            gsap.set(self.lines, {
+              yPercent: 110,
+              willChange: "transform",
+            })
+
+            return gsap.to(self.lines, {
+              yPercent: -8,
+              duration: 1,
+              stagger: 0.08,
+              ease: "expo.out",
+
+              scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                toggleActions: "play none none reverse",
+              },
+            })
+          },
         })
 
         splits.push(split)
-
-        split.lines.forEach((line) => {
-
-          const wrapper = document.createElement("div")
-
-          wrapper.style.overflow = "hidden"
-
-          line.parentNode.insertBefore(wrapper, line)
-
-          wrapper.appendChild(line)
-        })
-
-        gsap.set(split.lines, {
-          yPercent: 110,
-          willChange: "transform",
-        })
-
-        gsap.to(split.lines, {
-          yPercent: -8,
-          duration: 1,
-          stagger: 0.08,
-          ease: "expo.out",
-
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        })
       })
 
     })

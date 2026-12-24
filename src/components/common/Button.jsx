@@ -2,7 +2,7 @@ import { RiArrowRightLine } from '@remixicon/react'
 import CustomLink from './CustomLink'
 import React from 'react'
 
-const Button = ({ label, href = "/", className = "", theme = "outline" }) => {
+const Button = ({ label, href = "/", className = "", theme = "outline", size = "md" }) => {
   // Use bg-[#ffffff] instead of bg-white: globals.css forces `.bg-white` with !important,
   // which blocks every hover background on elements carrying that class.
   const getThemeStyles = () => {
@@ -23,6 +23,11 @@ const Button = ({ label, href = "/", className = "", theme = "outline" }) => {
           link: "bg-[#ffffff] text-[#00689F] border-[#ffffff]",
           icon: "bg-[#00689F] text-[#ffffff]"
         };
+      case "green":
+        return {
+          link: "bg-[#86B039] text-[#ffffff] border-[#86B039] hover:bg-[#00689F] hover:border-[#00689F]",
+          icon: "bg-[#ffffff] text-[#86B039] group-hover:text-[#00689F]"
+        };
       case "transparent":
         return {
           link: "bg-transparent text-[#ffffff] border-[#ffffff] hover:bg-[#ffffff] hover:text-[#00689F] hover:border-[#ffffff]",
@@ -41,8 +46,8 @@ const Button = ({ label, href = "/", className = "", theme = "outline" }) => {
 
   return (
     <>
-      <CustomLink href={href} label={label} className={`group border w-fit p-2 pl-3 rounded-full text-sm flex items-center gap-x-2 transition-all duration-300 pointer-events-auto ${themeLinkClass} ${className}`}>
-        <p className='font-medium transition-all duration-300'>{label}</p>
+      <CustomLink href={href} label={label} className={`group border w-fit ${size === "lg" ? "p-2.5 pl-4 text-base" : "p-2 pl-3 text-sm"} rounded-full flex items-center gap-x-2 transition-all duration-300 pointer-events-auto ${themeLinkClass} ${className}`}>
+        <p className='font-bold transition-all duration-300'>{label}</p>
         <div className={`relative p-1 center rounded-full overflow-hidden transition-all duration-300 ${themeIconClass}`}>
           <RiArrowRightLine size={14} className='group-hover:translate-x-[120%] transition-all duration-300' />
           <RiArrowRightLine size={14} className='absolute -translate-x-[120%] group-hover:translate-x-0 transition-all duration-300' />

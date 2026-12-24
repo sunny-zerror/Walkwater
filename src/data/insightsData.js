@@ -1,6 +1,4 @@
 // Insights from walkwatertalent.com/insights, newest first. Images live in /public/images/homepage/insights.
-export const insightCategories = ["All", "General", "Technology", "Industrial", "Pharma", "Consumer"];
-
 export const insightsData = [
   {
     id: 634614,
@@ -19,7 +17,7 @@ export const insightsData = [
   {
     id: 601521,
     category: "General",
-    title: "Purpose Driven Leadership",
+    title: "Purpose-Driven Leadership",
     desc: "In the current values-oriented business environment, leadership transcends merely achieving financial targets; it focuses on creating significant impact. Companies are…",
     img: "/images/homepage/insights/purpose-driven-leadership.jpg",
   },

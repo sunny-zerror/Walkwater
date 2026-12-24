@@ -1,22 +1,16 @@
+/* Constantia everywhere. Devices that have it installed (Windows, Office) use its real bold and
+   italic; the rest load this regular file and the browser derives bold and italic from it. */
 @font-face {
-  font-family: inter;
+  font-family: "constantia-web";
   font-display: swap;
-  src: url(../../public/fonts/Inter-VariableFont_opsz\,wght.ttf);
-}
-@font-face {
-  font-family: mona;
-  font-display: swap;
-  src: url(../../public/fonts/MonaSans-VariableFont_wdth\,wght.ttf);
-}
-.mona{
-  font-family: mona;
+  src: url(../../public/fonts/constantia.ttf);
 }
 html,
 body {
   font-size: 15px;
   font-weight: 400;
   /* line-height: 1.5; */
-  font-family: inter, sans-serif;
+  font-family: Constantia, "constantia-web", serif;
   font-display: swap;
 }
 
@@ -28,7 +22,7 @@ h5,
 h6 {
   font-weight: 1000;
   line-height: 1.1;
-  font-family: mona, sans-serif;
+  font-family: Constantia, "constantia-web", serif;
 }
 @media (min-width: 750px) {
   html,
@@ -48,6 +42,10 @@ h1 {
 }
 h2 {
   font-size: 2.75rem;
+}
+/* Centred h2 that opens each home page section */
+.section-title{
+  font-size: 3.5rem;
 }
 h3 {
   font-size: 2.5rem;
@@ -75,6 +73,9 @@ h6,
   font-size: 2.5rem;
 }
 h2 {
+  font-size: 2.25rem;
+}
+.section-title{
   font-size: 2.25rem;
 }
 h3 {

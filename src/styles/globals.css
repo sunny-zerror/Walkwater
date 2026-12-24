@@ -25,6 +25,18 @@
   --animate-loader-in: loader-in 0.8s ease-out both;
   --animate-panel-in: panel-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 
+  --animate-ripple: ripple 3.2s ease-in-out infinite;
+
+  @keyframes ripple {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
   @keyframes panel-in {
     from {
       opacity: 0;
