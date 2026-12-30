@@ -43,16 +43,16 @@ const Testimonials = () => {
   const swiperRef = useRef(null);
 
   return (
-    <div className="w-full bg-[#F7F8FF] py-12 md:py-24 ">
+    <div className="w-full bg-tint py-12 md:py-24 ">
       <div className="container h-fit! mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-0  items-center">
           {/* Left Column: Heading & Navigation */}
           <div className="flex flex-col justify-between h-full md:pr-10">
             <div className="space-y-2">
-              <h2 data-heading-effect className="w-fit   text-[#00689F]">
+              <h2 data-heading-effect className="w-fit   text-blue">
                 Client Testimonials
               </h2>
-              <p data-para-effect className="section-desc text-[#657882] max-w-sm">
+              <p data-para-effect className="section-desc text-body max-w-sm">
                 Stories, feedback, and experiences from our clients.
               </p>
             </div>
@@ -61,13 +61,13 @@ const Testimonials = () => {
             <div className="flex gap-4 mt-12">
               <button
                 onClick={() => swiperRef.current?.swiper.slidePrev()}
-                className="w-12 h-12 rounded-xl border border-gray-200 bg-transparent flex items-center justify-center text-[#00689F] hover:bg-[#00689F] hover:text-white transition-colors"
+                className="w-12 h-12 rounded-xl border border-line bg-transparent flex items-center justify-center text-blue hover:bg-blue hover:text-white transition-colors"
               >
                 <RiArrowLeftLine size={20} />
               </button>
               <button
                 onClick={() => swiperRef.current?.swiper.slideNext()}
-                className="w-12 h-12 rounded-xl border border-gray-200 bg-transparent flex items-center justify-center text-[#00689F] hover:bg-[#00689F] hover:text-white transition-colors"
+                className="w-12 h-12 rounded-xl border border-line bg-transparent flex items-center justify-center text-blue hover:bg-blue hover:text-white transition-colors"
               >
                 <RiArrowRightLine size={20} />
               </button>
@@ -75,7 +75,7 @@ const Testimonials = () => {
           </div>
 
           {/* Right Column: Swiper Slider */}
-          <div className="w-full h-full rounded-3xl border border-[#00689F20] overflow-hidden">
+          <div className="w-full h-full rounded-3xl border border-line overflow-hidden">
             <Swiper
               ref={swiperRef}
               modules={[Navigation, Autoplay]}
@@ -89,26 +89,26 @@ const Testimonials = () => {
             >
               {testimonialsData.map((testimonial) => (
                 <SwiperSlide key={testimonial.id}>
-                  <div className="bg-white h-full border-r border-[#00689F20] flex flex-col justify-between space-y-16 p-10 ">
+                  <div className="bg-white h-full border-r border-line flex flex-col justify-between space-y-16 p-10 ">
                     {/* Star Rating */}
                     <div className="">
                       {/* Quote Text */}
-                      <p className="text-[#00689F] text-xl leading-tight  font-medium md:text-3xl grow">
+                      <p className="text-blue text-xl leading-tight  font-medium md:text-3xl grow">
                         "{testimonial.quote}"
                       </p>
                     </div>
 
                     {/* Footer: Author & Quote Icon */}
-                    <div className="flex border-t border-[#00689F20] pt-3 justify-between items-end mt-auto">
+                    <div className="flex border-t border-line pt-3 justify-between items-end mt-auto">
                       <div>
-                        <h5 className="text-[#00689F] ">
+                        <h5 className="text-blue ">
                           {testimonial.name}
                         </h5>
-                        <p className="text-[#657882] text-sm mt-1">
+                        <p className="text-slate text-sm mt-1">
                           {testimonial.role}
                         </p>
                       </div>
-                      <div className="w-12 h-12 rounded-full bg-[#F7F8FF] border border-[#00689F20] flex items-center justify-center text-[#86B039]">
+                      <div className="w-12 h-12 rounded-full bg-tint border border-line flex items-center justify-center text-green">
                         <RiDoubleQuotesR size={24} />
                       </div>
                     </div>

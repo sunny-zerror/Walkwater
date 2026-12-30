@@ -87,7 +87,7 @@ const ModalWrapper = ({ isOpen, onClose, children }) => {
   return (
     <div className={`fixed inset-0 z-[100000] flex items-center justify-center p-4 transition-all duration-300 ${isVisible ? "bg-[#ffffff]/30 backdrop-blur-sm opacity-100 visible" : "bg-[#ffffff]/0 backdrop-blur-none opacity-0 invisible"}`}>
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className={`bg-[#00689F] border border-white/20 relative z-10 w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 md:p-10 flex flex-col md:flex-row gap-8 shadow-2xl transition-all duration-300 transform ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
+      <div className={`bg-blue border border-white/20 relative z-10 w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 md:p-10 flex flex-col md:flex-row gap-8 shadow-2xl transition-all duration-300 transform ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}>
         {cachedChildren}
       </div>
     </div>
@@ -132,10 +132,10 @@ const Leadership = () => {
   }, { scope: containerRef });
 
   return (
-    <div className="w-full bg-[#00689F] py-12 md:py-24 overflow-hidden relative" ref={containerRef}>
+    <div className="w-full bg-blue py-12 md:py-24 overflow-hidden relative" ref={containerRef}>
       <div className="spin-ellipse-left w-[40vw] z-10 absolute left-[-15%] top-[-35%] rotate-45 aspect-square border opacity-20 border-white rounded-full center">
-        <div className="size-5 rounded-full bg-[#00689F] border border-white absolute right-0 translate-x-2.5 "></div>
-        <div className="size-5 rounded-full bg-[#00689F] border border-white absolute left-0 -translate-x-2.5 "></div>
+        <div className="size-5 rounded-full bg-blue border border-white absolute right-0 translate-x-2.5 "></div>
+        <div className="size-5 rounded-full bg-blue border border-white absolute left-0 -translate-x-2.5 "></div>
       </div>
       <div className="spin-ellipse-right w-[40vw] z-10 absolute right-[-15%] bottom-[-35%] -rotate-45 aspect-square opacity-50 border border-white rounded-full center">
         <div className="size-5 rounded-full bg-white border border-white/40 absolute left-0 -translate-x-2.5 shadow-[0_0_0.9375rem_#ffffff,0_0_1.875rem_#ffffff,0_0_2.8125rem_rgba(255,255,255,0.8)]">
@@ -169,7 +169,7 @@ const Leadership = () => {
               onClick={() => setSelectedLeader(member.id)}
               className="mem_card translate-x-full opacity-0 group cursor-pointer  rounded-xl  flex flex-col justify-between"
             >
-              <div className="w-full aspect-[3/3.5] relative  bg-[#3084B1] rounded-xl overflow-hidden mb-4">
+              <div className="w-full aspect-[3/3.5] relative  bg-sky rounded-xl overflow-hidden mb-4">
                 <Image
                   src={member.img}
                   alt={member.name}
@@ -182,7 +182,7 @@ const Leadership = () => {
                   <h5 className="text-white whitespace-nowrap">{member.name}</h5>
                   <p className="text-white/80 text-sm">{member.role}</p>
                 </div>
-                <div className="w-8 h-8 rounded-md bg-[#ffffff] text-[#00689F] shrink-0 flex items-center justify-center transition-all duration-300 group-hover:bg-transparent border border-transparent group-hover:border-white group-hover:text-white">
+                <div className="w-8 h-8 rounded-md bg-[#ffffff] text-blue shrink-0 flex items-center justify-center transition-all duration-300 group-hover:bg-transparent border border-transparent group-hover:border-white group-hover:text-white">
                   <RiAddLine className="size-4 group-hover:rotate-180 transition-all duration-300 leading-none origin-center" />
                 </div>
               </div>
@@ -200,7 +200,7 @@ const Leadership = () => {
               >
                 <div
                   onClick={() => setSelectedLeader(member.id)}
-                  className=" bg-[#ffffff15] rounded-2xl w-full flex flex-col p-4 h-full cursor-pointer"
+                  className=" bg-white/10 rounded-2xl w-full flex flex-col p-4 h-full cursor-pointer"
                 >
                   <div className="w-full aspect-square relative rounded-xl overflow-hidden mb-4">
                     <Image fill src={member.img} className="object-cover" alt={member.name} />
@@ -210,7 +210,7 @@ const Leadership = () => {
                       <h4 className="text-white leading-tight">{member.name}</h4>
                       <p className="text-white/80 text-sm">{member.role}</p>
                     </div>
-                    <div className="w-8 h-8 rounded-md bg-white text-[#00689F] shrink-0 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-md bg-white text-blue shrink-0 flex items-center justify-center">
                       <RiAddLine  className="size-4" />
                     </div>
                   </div>
@@ -227,13 +227,13 @@ const Leadership = () => {
           <>
             <button
               onClick={() => setSelectedLeader(null)}
-              className="absolute top-4 right-4  w-10 h-10 bg-white/10 hover:bg-white hover:text-[#3084B1] text-white rounded-full flex items-center justify-center transition-colors duration-300"
+              className="absolute top-4 right-4  w-10 h-10 bg-white/10 hover:bg-white hover:text-blue text-white rounded-full flex items-center justify-center transition-colors duration-300"
             >
               <RiCloseLine size={24} />
             </button>
 
             <div className="w-full md:w-[30%] shrink-0 ">
-              <div className="w-full max-sm:hidden aspect-[3/3.5] relative rounded-2xl overflow-hidden bg-[#3084B1]">
+              <div className="w-full max-sm:hidden aspect-[3/3.5] relative rounded-2xl overflow-hidden bg-sky">
                 <Image fill src={activeLeader.img} className="object-cover" alt={activeLeader.name} />
               </div>
               <h4 className="text-white mt-4">{activeLeader.name}</h4>

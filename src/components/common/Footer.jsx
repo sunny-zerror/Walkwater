@@ -1,117 +1,103 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { RiFacebookCircleFill, RiLinkedinBoxFill } from "@remixicon/react";
 import AutoplayVideo from "./AutoplayVideo";
-import {
-  RiFacebookCircleFill,
-  RiLinkedinBoxFill,
-  RiInstagramLine,
-  RiTwitterFill,
-  RiArrowRightLine,
-} from "@remixicon/react";
-import { Link } from "next-view-transitions";
+import CustomLink from "./CustomLink";
+import { siteConfig } from "@/config/site";
+
+// `section` marks the group of pages a link stands for, so it stays highlighted on all of them
+const links = [
+  [
+    { label: "Home", href: "/", section: "/" },
+    { label: "About Us", href: "/about/company", section: "/about" },
+    { label: "Expertise", href: "/expertise/ceo-board-search", section: "/expertise" },
+    { label: "Industry Verticals", href: "/industry/industrial-energy-process", section: "/industry" },
+    { label: "Insights", href: "/insights", section: "/insights" },
+  ],
+  [
+    { label: "Contact", href: "/contact", section: "/contact" },
+    { label: "Terms & Conditions", href: "/terms", section: "/terms" },
+    { label: "Privacy Policy", href: "/privacy", section: "/privacy" },
+  ],
+];
+
+const socials = [
+  { label: "Facebook", href: siteConfig.socials.facebook, Icon: RiFacebookCircleFill },
+  { label: "LinkedIn", href: siteConfig.socials.linkedin, Icon: RiLinkedinBoxFill },
+];
+
+const { phone, phoneOffice, email } = siteConfig.contact;
+const contacts = [
+  { label: phone, href: `tel:${phone.replace(/\s/g, "")}` },
+  { label: phoneOffice, href: `tel:${phoneOffice.replace(/\s/g, "")}` },
+  { label: email, href: `mailto:${email}` },
+];
 
 const Footer = () => {
+  const section = `/${usePathname().split("/")[1]}`;
+
   return (
-    <div className="w-full bg-[#00689F] py-10">
-      <div className="container ">
-        <div className="  bg-white rounded-3xl flex flex-col md:flex-row overflow-hidden  relative">
-          <AutoplayVideo className="absolute top-1/2 -translate-y-1/2 opacity-50 w-full mix-blend-multiply pointer-events-none" src="/videos/wave_video.mp4" />
+    <div className="relative overflow-clip w-full bg-blue py-10">
+      <div className="container">
+        <div className="bg-white rounded-3xl flex flex-col md:flex-row overflow-hidden relative">
+          {/* The clip is lavender; the hue shift brings it to the brand wave blue */}
+          <AutoplayVideo lazy className="absolute top-1/2 -translate-y-1/2 opacity-50 w-full mix-blend-multiply hue-rotate-[-35deg] saturate-150 pointer-events-none" src="/videos/wave_video.mp4" />
 
-          {/* Left Column (White Section) */}
-          <div className="flex-1 p-8 md:p-14 lg:p-20 relative z-10 flex flex-col justify-between  ">
+          {/* White column: logo, links, copyright */}
+          <div className="flex-1 p-6 md:p-14 lg:p-16 relative z-10 flex flex-col justify-between">
+            <div className="flex flex-col md:flex-row justify-between mb-12 md:mb-24 gap-10 md:gap-16">
+              <CustomLink href="/" className="shrink-0 h-fit max-md:mx-auto">
+                <Image src="/logo.webp" width={237} height={44} alt="WalkWater Talent Advisors" className="h-12 md:h-13 w-auto object-contain" />
+              </CustomLink>
 
-            {/* Abstract background image placeholder */}
-            <div className="absolute bottom-0 left-0 w-full h-1/2 pointer-events-none -z-10 bg-gradient-to-t from-blue-50/40 to-transparent">
-              {/* You can add your abstract wave image here */}
+              <nav aria-label="Footer" className="grid grid-cols-2 md:flex gap-8 md:gap-20">
+                {links.map((column, i) => (
+                  <ul key={i} className="space-y-3 md:space-y-4">
+                    {column.map((link) => (
+                      <li key={link.href}>
+                        <CustomLink
+                          href={link.href}
+                          aria-current={link.section === section ? "true" : undefined}
+                          className={`text-base md:text-[1.125rem] underline-offset-4 transition-colors ${link.section === section ? "text-blue underline" : "text-body hover:text-green"}`}
+                        >
+                          {link.label}
+                        </CustomLink>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </nav>
             </div>
 
-            {/* Top Row: Logo & Links */}
-            <div className="flex flex-col md:flex-row justify-between mb-10 md:mb-16 gap-10">
-              {/* Logo */}
-              <div className="w-64 shrink-0">
-                {/* Replace with your actual logo path */}
-                <Image
-                  src="/logo.svg"
-                  width={200}
-                  height={60}
-                  alt="WalkWater Logo"
-                  className="object-contain"
-                />
-              </div>
-
-              {/* Links Columns */}
-              <div className=" grid grid-cols-2 md:flex  gap-20 ">
-                <ul className=" space-y-2 md:space-y-4">
-                  <li>
-                    <Link href="#" className="text-[#00689F]   border-b border-[#00689F] pb-0.5">Home</Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-[#657882] hover:text-[#00689F] transition-colors text-sm md:text-base">About Us</Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-[#657882] hover:text-[#00689F] transition-colors text-sm md:text-base">Expertise</Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-[#657882] hover:text-[#00689F] transition-colors text-sm md:text-base">Industry Verticals</Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-[#657882] hover:text-[#00689F] transition-colors text-sm md:text-base">Insights</Link>
-                  </li>
-                </ul>
-
-                <ul className=" space-y-2 md:space-y-4">
-                  <li>
-                    <Link href="#" className="text-[#657882] hover:text-[#00689F] transition-colors text-sm md:text-base">Contact</Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-[#657882] hover:text-[#00689F] transition-colors text-sm md:text-base">Terms & Conditions</Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-[#657882] hover:text-[#00689F] transition-colors text-sm md:text-base">Privacy Policy</Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Bottom Row: Newsletter & Copyright */}
-            <div className="flex flex-col md:flex-row justify-between md:items-end gap-10 mt-auto">
-
-
-              {/* Copyright */}
-              <div className="text-sm text-[#00689F] flex flex-col   ">
-                <p>© 2026 WalkWater Talent Advisors.</p>
-                <p>All rights reserved.</p>
-              </div>
-            </div>
+            <p className="text-base md:text-[1.125rem] leading-normal text-blue max-md:text-center">
+              Copyright © {new Date().getFullYear()} WalkWater Talent Advisors.
+              <br />
+              All Rights Reserved.
+            </p>
           </div>
 
-          {/* Right Column (Blue Section) */}
-          <div className="w-full md:w-[35%] relative lg:w-[30%] bg-[#00689F] p-6 md:p-14 lg:p-20 flex flex-col justify-between text-white shrink-0">
-            <div className="w-full h-full absolute inset-0 bg-white/20 pointer-events-none"></div>
-
-            {/* Social Links */}
-            <ul className=" space-y-2 md:space-y-6 max-sm:grid max-sm:grid-cols-2">
-              <li className="hover:underline">
-                <Link href="https://www.facebook.com/WalkwaterTalentAdvisors" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:opacity-80 transition-opacity text-sm md:text-base">
-                  <RiFacebookCircleFill size={22} /> Facebook
-                </Link>
-              </li>
-              <li className="hover:underline">
-                <Link href="https://in.linkedin.com/company/walkwater-talent-advisors" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:opacity-80 transition-opacity text-sm md:text-base">
-                  <RiLinkedinBoxFill size={22} /> LinkedIn
-                </Link>
-              </li>
+          {/* Blue column: social links and contact details */}
+          <div className="w-full md:w-[30%] lg:w-[26%] relative bg-sky p-6 md:p-10 flex flex-col justify-between max-md:items-center gap-5 text-white shrink-0">
+            <ul className="relative flex md:flex-col gap-6 md:gap-4">
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-base md:text-[1.125rem] hover:underline underline-offset-4">
+                    <Icon size={22} aria-hidden="true" /> {label}
+                  </a>
+                </li>
+              ))}
             </ul>
 
-            {/* Contact Info */}
-            <div className="mt-4">
-              <Link href="tel:+919972094034" className="text-base md:text-lg block hover:underline hover:opacity-80 transition-opacity">+91 99720 94034</Link>
-              <Link href="mailto:client@walkwatertalent.com" className="text-base md:text-lg block hover:underline hover:opacity-80 transition-opacity mt-1">client@walkwatertalent.com</Link>
-            </div>
-
+            <ul className="relative space-y-2 md:space-y-3 max-md:text-center">
+              {contacts.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} className="text-base md:text-[1.0625rem] font-bold hover:underline underline-offset-4">{label}</a>
+                </li>
+              ))}
+            </ul>
           </div>
-
         </div>
       </div>
     </div>

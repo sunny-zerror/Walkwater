@@ -2,22 +2,25 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import { useTransitionRouter } from 'next-view-transitions';
 import { RiArrowDownSLine } from '@remixicon/react';
 import CustomLink from './CustomLink';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { navItems, recentInsights } from '@/data/navData';
 import Button from './Button';
-import { Link } from 'next-view-transitions';
-import { hasNavigated, heroIntroDone } from './PageTransition';
+import { hasNavigated, heroIntroDone, markNavigated } from '@/utils/navigation';
 
-// Pages that open with a full-width photo or video behind the header
-const heroPages = ["/", "/about/company"];
+// Reading pages have no photo behind the header, so the bar is white there from the start
+const plainPages = /^\/(insights\/(?!category\/)|case-studies\/)/;
+
+// How long an open menu gets to close before the clicked page opens
+const CLOSE_TIME = 420;
 
 // ─── Recent Insights Sidebar ────────────────────────────────────────────────
 const RecentInsightsSidebar = () => (
-  <div data-panel-item className="p-5 w-full md:w-120 shrink-0 bg-[#F7F8FF]  rounded-2xl">
-    <h6 className="font-semibold pb-2  border-b border-[#E8EDF1] text-[#00689F] mb-4">
+  <div data-panel-item className="p-5 w-full md:w-120 shrink-0 bg-tint  rounded-2xl">
+    <h6 className="font-semibold pb-2  border-b border-mist text-blue mb-4">
       Recent Insights
     </h6>
     <div className="space-y-4">
@@ -25,21 +28,22 @@ const RecentInsightsSidebar = () => (
         <CustomLink
           key={i}
           href={insight.href}
-          className="flex gap-4 group border-b pb-4 border-[#00689F15] last:border-none last:pb-0 group items-stretch"
+          className="flex gap-4 group border-b pb-4 border-mist last:border-none last:pb-0 group items-stretch"
         >
-          <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 relative ">
+          <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-placeholder relative ">
             <Image
               src={insight.image}
-              alt={insight.title}
+              alt=""
               fill
+              sizes="96px"
               className="object-cover group-hover:scale-110 transition-all duration-300"
             />
           </div>
           <div className="flex flex-col justify-between min-w-0 pt-1">
-            <p className=" leading-tight font-semibold text-[#00689F] group-hover:text-[#86B039] transition-colors line-clamp-2">
+            <p className=" leading-tight font-semibold text-blue group-hover:text-green transition-colors line-clamp-2">
               {insight.title}
             </p>
-            <p className=" text-sm text-[#657882] mt-2">{insight.date}</p>
+            <p className=" text-sm text-slate mt-2">{insight.date}</p>
           </div>
         </CustomLink>
       ))}
@@ -52,7 +56,7 @@ const RecentInsightsSidebar = () => (
 const DropdownPanel = ({ navItem }) => (
   <div className="flex gap-8 ">
     <div className="flex-1 pt-5 pb-0">
-      <h6 data-panel-item className="pb-2 border-b border-[#E8EDF1] font-semibold text-[#00689F] tracking-wide mb-6">
+      <h6 data-panel-item className="pb-2 border-b border-mist font-semibold text-blue tracking-wide mb-6">
         {navItem.label}
       </h6>
       <div className="grid grid-cols-2 gap-x-4 gap-y-2">
@@ -61,20 +65,20 @@ const DropdownPanel = ({ navItem }) => (
             key={i}
             href={item.href}
             data-panel-item
-            className="flex gap-4 hover:pl-6 hover:bg-[#F7F8FF] border border-transparent rounded-xl hover:border-[#00689F15] transition-[padding,background-color,border-color] duration-300 p-4 group items-start"
+            className="flex gap-4 hover:pl-6 hover:bg-tint border border-transparent rounded-xl hover:border-line transition-[padding,background-color,border-color] duration-300 p-4 group items-start"
           >
             {item.icon ? (
-              <div className="w-10 h-10 rounded-xl bg-[#F7F8FF] border border-[#00689F20] flex items-center justify-center shrink-0">
-                <Image src={item.icon} width={20} height={20} alt={item.label} />
+              <div className="w-10 h-10 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0">
+                <Image src={item.icon} width={20} height={20} alt="" />
               </div>
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-[#F7F8FF] border border-[#00689F15] flex items-center justify-center shrink-0" />
+              <div className="w-10 h-10 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0" />
             )}
             <div>
-              <p className="text-base font-semibold text-[#00689F] group-hover:text-[#004d75] transition-colors mb-1">
+              <p className="text-base font-semibold text-blue group-hover:text-green transition-colors mb-1">
                 {item.label}
               </p>
-              <p className="text-sm text-[#657882] w-[85%] leading-tight">
+              <p className="text-sm text-slate w-[85%] leading-tight">
                 {item.desc}
               </p>
             </div>
@@ -99,7 +103,12 @@ const Header = () => {
   const headerRef = useRef(null);
   const sheetRef = useRef(null);
   const sheetOpenRef = useRef(false);
+  // Set from a click in an open menu until its page is asked for
+  const leavingRef = useRef(null);
+  const router = useTransitionRouter();
   const pathname = usePathname();
+  // Which part of the site the current page belongs to: "/expertise" for /expertise/talent-core
+  const section = `/${pathname.split("/")[1]}`;
 
   const activeNav = activeDropdown !== null ? navItems[activeDropdown] : null;
   const hasDropdown = Boolean(activeNav && activeNav.items);
@@ -109,12 +118,10 @@ const Header = () => {
   const isSheetOpen = hasDropdown || isMobileMenuOpen;
 
   // Transparent over a page's hero; solid once scrolled, on other pages, or with a sheet open
-  const isSolid = !heroPages.includes(pathname) || isScrolled || isSheetOpen;
-
-  // The sheets start at the top of the viewport, so their content clears the nav
-  const sheetOffset = "h-header";
+  const isSolid = plainPages.test(pathname) || isScrolled || isSheetOpen;
 
   const openDropdown = (index) => {
+    if (leavingRef.current) return;
     clearTimeout(timeoutRef.current);
     setActiveDropdown(index);
     setPanelIndex(index);
@@ -123,6 +130,28 @@ const Header = () => {
   const closeDropdown = () => {
     clearTimeout(timeoutRef.current);
     setActiveDropdown(null);
+  };
+
+  // With a menu open, a link closes it first and then opens its page, which loads in the meantime.
+  // Ctrl/middle clicks (new tab) and links to other sites work as usual.
+  const closeThenOpen = (e) => {
+    const link = e.target.closest("a[href^='/']");
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!isSheetOpen && !leavingRef.current) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    if (leavingRef.current) return;
+
+    const href = link.getAttribute("href");
+    router.prefetch(href);
+    closeDropdown();
+    setIsMobileMenuOpen(false);
+    leavingRef.current = setTimeout(() => {
+      leavingRef.current = null;
+      markNavigated();
+      router.push(href);
+    }, CLOSE_TIME);
   };
 
   const handleHeaderEnter = () => {
@@ -134,6 +163,15 @@ const Header = () => {
       setActiveDropdown(null);
     }, 150);
   };
+
+  // A new page starts with every menu closed
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setActiveDropdown(null);
+    setIsMobileMenuOpen(false);
+    setIsScrolled(false);
+  }
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -160,6 +198,7 @@ const Header = () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("scroll", handleScroll);
       clearTimeout(timeoutRef.current);
+      clearTimeout(leavingRef.current);
     }
   }, []);
 
@@ -216,16 +255,17 @@ const Header = () => {
     gsap.killTweensOf([sheet, items]);
 
     if (hasDropdown) {
-      if (!wasOpen) {
-        gsap.to(sheet, { yPercent: 0, duration: d(0.7), ease: "expo.out" });
-      }
+      // Also when it was already opening: a quick move to the next menu has just stopped that slide
+      gsap.to(sheet, { yPercent: 0, duration: d(0.7), ease: "expo.out" });
       gsap.fromTo(items,
         { opacity: 0, y: "0.75rem" },
         { opacity: 1, y: 0, duration: d(0.6), ease: "power3.out", stagger: d(0.05), delay: wasOpen ? 0 : d(0.15) }
       );
     } else if (wasOpen) {
       gsap.to(items, { opacity: 0, y: "-0.5rem", duration: d(0.2), ease: "power2.in", stagger: { each: d(0.02), from: "end" } });
-      gsap.to(sheet, { yPercent: -100, duration: d(0.55), ease: "power3.inOut", delay: d(0.12) });
+      // Quicker when a page is waiting for it
+      const leaving = Boolean(leavingRef.current);
+      gsap.to(sheet, { yPercent: -100, duration: d(leaving ? CLOSE_TIME / 1000 : 0.55), ease: "power3.inOut", delay: leaving ? 0 : d(0.12) });
     }
   }, { dependencies: [hasDropdown, panelIndex] })
 
@@ -233,9 +273,11 @@ const Header = () => {
     <>
       <header
         ref={headerRef}
+        style={{ viewTransitionName: "site-header" }}
         className="fixed top-0 left-0 -translate-y-full w-full z-200 flex flex-col"
         onMouseEnter={handleHeaderEnter}
         onMouseLeave={handleHeaderLeave}
+        onClickCapture={closeThenOpen}
       >
         {/* ─── Main Navbar ──────────────────────────────────────────────── */}
         <div className={`w-full relative z-210 transition-all duration-300 ${isSheetOpen ? "bg-transparent" : isSolid ? "bg-white shadow-sm" : "bg-transparent"}`}>
@@ -243,14 +285,14 @@ const Header = () => {
             <div className="grid grid-cols-12 items-center h-header">
               {/* Logo */}
               <div className="col-span-9 md:col-span-3 flex items-center">
-                <CustomLink label={"Home"} href="/" className="flex items-center">
+                <CustomLink href="/" className="flex items-center">
                   <Image
-                    src="/logo.svg"
+                    src="/logo.webp"
                     alt="WalkWater Talent Advisors"
-                    width={200}
-                    height={50}
+                    width={237}
+                    height={44}
                     className="h-10 w-auto object-contain"
-                    priority
+                    loading="eager"
                   />
                 </CustomLink>
               </div>
@@ -259,8 +301,8 @@ const Header = () => {
               <nav className="col-span-6 hidden md:flex space-x-5 justify-center items-center">
                 {navItems.map((navItem, index) => {
                   const isActive = activeDropdown === index;
-                  // The current page sits in this menu, so its label stays green
-                  const isCurrent = navItem.items?.some((item) => item.href === pathname);
+                  // Green marks the open page (or a page inside this menu) and nothing else; hovering only adds the box
+                  const isCurrent = navItem.section === section;
 
                   // Simple link (no dropdown)
                   if (!navItem.items) {
@@ -268,7 +310,7 @@ const Header = () => {
                       <CustomLink
                         key={index}
                         href={navItem.href}
-                        className={`relative flex items-center p-1 px-2 rounded-md  cursor-pointer border border-transparent transition-colors hover:text-[#00689F] hover:bg-[#F7F8FF] hover:border-[#00689F20]! ${isSolid ? "text-[#7A7A7A]" : "text-white"}`}
+                        className={`relative flex items-center p-1 px-2 rounded-md  cursor-pointer border border-transparent transition-colors hover:bg-tint hover:border-line! ${isCurrent ? "text-green" : isSolid ? "text-body" : "text-white hover:text-body"}`}
                         onMouseEnter={closeDropdown}
                       >
                         {navItem.label}
@@ -279,7 +321,7 @@ const Header = () => {
                   return (
                     <div
                       key={index}
-                      className={`relative flex items-center p-1 px-2 rounded-md  cursor-pointer border border-transparent transition-colors ${isActive ? "text-[#00689F] bg-[#F7F8FF] border-[#00689F20]!" : isCurrent ? "text-[#86B039]" : isSolid ? "text-[#7A7A7A] hover:text-black" : "text-white"
+                      className={`relative flex items-center p-1 px-2 rounded-md  cursor-pointer border border-transparent transition-colors ${isActive ? "bg-tint border-line!" : ""} ${isCurrent ? "text-green" : isSolid ? "text-body" : "text-white"
                         }`}
                       onMouseEnter={() => openDropdown(index)}
                     >
@@ -302,9 +344,9 @@ const Header = () => {
               <div className="col-span-3 flex md:hidden items-center justify-end">
                 {/* Ringed burger: two lines that fold into a brand-blue cross when the menu is open */}
                 <button
-                  className={`relative w-11 h-11 rounded-full border-2 focus:outline-none transition-colors duration-300 ${isMobileMenuOpen
-                    ? "border-[#00689F]/30 text-[#00689F]"
-                    : isSolid ? "border-[#00689F]/25 text-[#00689F]" : "border-white/60 text-white"
+                  className={`relative w-11 h-11 rounded-full border-2 focus:outline-none transition-colors duration-300 hover:bg-green hover:border-green hover:text-[#ffffff] ${isMobileMenuOpen
+                    ? "border-line text-blue"
+                    : isSolid ? "border-line text-blue" : "border-white/60 text-white"
                     }`}
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                   aria-label={isMobileMenuOpen ? "Close Menu" : "Open Menu"}
@@ -328,18 +370,18 @@ const Header = () => {
         <div
           className={`md:hidden absolute inset-x-0 top-0 h-svh bg-[#ffffff] z-0 flex flex-col transition-transform duration-300 ease-out ${isMobileMenuOpen ? "translate-y-0" : "-translate-y-full pointer-events-none"
             }`}
-          aria-hidden={!isMobileMenuOpen}
+          inert={!isMobileMenuOpen}
         >
-          <div className={`shrink-0 transition-all duration-300 ${sheetOffset}`} />
-          <div data-lenis-prevent className="flex-1 overflow-y-auto p-5 border-t border-[#E8EDF1]">
+          {/* The sheets start at the top of the viewport, so this clears the nav */}
+          <div className="shrink-0 h-header" />
+          <div data-lenis-prevent className="flex-1 overflow-y-auto p-5 border-t border-mist">
             <div className="flex flex-col space-y-2">
               {navItems.map((navItem, index) => (
-                <div key={index} className="border-b border-[#E8EDF1] pb-2">
+                <div key={index} className="border-b border-mist pb-2">
                   {!navItem.items ? (
                     <CustomLink
                       href={navItem.href}
-                      className="text-[#00689F] font-semibold text-lg py-3 block"
-                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="text-blue font-semibold text-lg py-3 block"
                     >
                       {navItem.label}
                     </CustomLink>
@@ -349,9 +391,9 @@ const Header = () => {
                         className="flex justify-between items-center py-3 cursor-pointer"
                         onClick={() => setExpandedMobileNav(expandedMobileNav === index ? null : index)}
                       >
-                        <span className="text-[#00689F] font-semibold text-lg">{navItem.label}</span>
+                        <span className="text-blue font-semibold text-lg">{navItem.label}</span>
                         <RiArrowDownSLine
-                          className={`w-5 h-5 text-[#00689F] transition-transform ${expandedMobileNav === index ? "rotate-180" : ""
+                          className={`w-5 h-5 text-blue transition-transform ${expandedMobileNav === index ? "rotate-180" : ""
                             }`}
                         />
                       </div>
@@ -367,12 +409,11 @@ const Header = () => {
                               <CustomLink
                                 key={i}
                                 href={item.href}
-                                className="flex items-center gap-3 text-[#657882] hover:text-[#00689F] text-base py-2 transition-colors group"
-                                onClick={() => setIsMobileMenuOpen(false)}
+                                className="flex items-center gap-3 text-slate hover:text-green text-base py-2 transition-colors group"
                               >
                                 {item.icon && (
-                                  <div className="w-9 h-9 rounded-xl bg-[#F7F8FF] border border-[#00689F20] flex items-center justify-center shrink-0 transition-colors">
-                                    <Image src={item.icon} width={18} height={18} alt={item.label} />
+                                  <div className="w-9 h-9 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0 transition-colors">
+                                    <Image src={item.icon} width={18} height={18} alt="" />
                                   </div>
                                 )}
                                 <span className="font-medium">{item.label}</span>
@@ -388,8 +429,7 @@ const Header = () => {
               <div className="pt-6 pb-10">
                 <CustomLink
                   href="/contact"
-                  className="w-full inline-flex items-center justify-center px-4 py-3 border border-transparent text-base rounded-md text-white bg-[#00689F]"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full inline-flex items-center justify-center px-4 py-3 border border-transparent text-base rounded-md text-white bg-blue"
                 >
                   Contact
                 </CustomLink>
@@ -405,8 +445,8 @@ const Header = () => {
           className={`hidden md:block absolute inset-x-0 top-0 z-0 bg-[#ffffff] transition-shadow duration-500 ${hasDropdown ? "shadow-lg" : "pointer-events-none"}`}
           aria-hidden={!hasDropdown}
         >
-          <div className={`transition-all duration-300 ${sheetOffset}`} />
-          <div className="border-t border-[#E8EDF1]">
+          <div className="h-header" />
+          <div className="border-t border-mist">
             <div className="container pt-3 pb-8">
               {panelNav && panelNav.items && <DropdownPanel key={panelIndex} navItem={panelNav} />}
             </div>
@@ -416,7 +456,7 @@ const Header = () => {
 
       {/* ─── Backdrop Overlay ────────────────────────────────────── */}
       <div
-        className={`fixed backdrop-blur-xs inset-0 bg-black/40 z-199 transition-all top-0 duration-500 ${hasDropdown ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+        className={`fixed backdrop-blur-xs inset-0 bg-navy/40 z-199 transition-all top-0 duration-400 ${hasDropdown ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
           }`}
         onClick={() => setActiveDropdown(null)}
       />

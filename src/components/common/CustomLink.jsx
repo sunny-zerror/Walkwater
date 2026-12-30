@@ -1,34 +1,30 @@
 "use client";
-import React from 'react';
-import { useTransitionRouter } from 'next-view-transitions';
-import { transitionPage } from './PageTransition';
+import React from "react";
+import { Link } from "next-view-transitions";
+import { markNavigated } from "@/utils/navigation";
 
-const CustomLink = ({ href, label, children, className = "", onClick, ...props }) => {
-  const router = useTransitionRouter();
+const isExternal = (href) => /^(https?:|mailto:|tel:)/.test(href);
 
-  const handleNavigate = (e) => {
-    e.preventDefault();
-    
-    if (onClick) {
-      onClick(e);
-    }
-    
-    // Determine the title to display during the transition
-    let transitionTitle = label;
-    if (!transitionTitle && typeof children === 'string') {
-        transitionTitle = children;
-    }
-    if (!transitionTitle) {
-        transitionTitle = ""; // Fallback if no string label is found
-    }
-    
-    transitionPage(href, transitionTitle, router);
+// Every internal link goes through here: Next.js loads the page ahead of time and the browser fades
+// from one page to the next (styles under "Page transition" in globals.css).
+const CustomLink = ({ href, label, children, onClick, ...props }) => {
+  if (isExternal(href)) {
+    return (
+      <a href={href} onClick={onClick} {...props}>
+        {children || label}
+      </a>
+    );
+  }
+
+  const handleClick = (e) => {
+    markNavigated();
+    onClick?.(e);
   };
 
   return (
-    <a href={href} onClick={handleNavigate} className={className} {...props}>
+    <Link href={href} onClick={handleClick} {...props}>
       {children || label}
-    </a>
+    </Link>
   );
 };
 

@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef } from "react";
-import Image from "next/image";
+import WaveBackground from "@/components/common/WaveBackground";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
@@ -44,8 +44,8 @@ const BusinessImpact = () => {
   }, { scope: sectionRef });
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-[#00689F] py-section">
-      <Image src="/images/homepage/insights/insights_bg.svg" alt="" fill className="object-cover" />
+    <section ref={sectionRef} className="relative overflow-clip bg-blue py-section">
+      <WaveBackground />
 
       <div className="container h-fit! relative z-10 space-y-stack">
         <h2 data-heading-effect className="section-title w-fit mx-auto text-center text-white">
@@ -59,10 +59,10 @@ const BusinessImpact = () => {
               data-card
               className="bg-[#ffffff] rounded-2xl px-4 py-8 md:px-10 md:pt-12 md:pb-14 text-center"
             >
-              <p data-value={item.value} className="stat-number text-4xl md:text-6xl font-bold leading-none text-[#86B039]">
+              <p data-value={item.value} className="stat-number text-4xl md:text-6xl font-bold leading-none text-green">
                 {item.value}+
               </p>
-              <p className="mt-4 md:mt-6 leading-snug text-balance text-[#657882]">{item.title}</p>
+              <p className="mt-4 md:mt-6 leading-snug text-balance text-slate">{item.title}</p>
             </div>
           ))}
         </div>

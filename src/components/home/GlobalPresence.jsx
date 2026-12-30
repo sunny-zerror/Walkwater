@@ -47,10 +47,10 @@ const locations = [
 
 const GlobalPresence = () => {
   return (
-    <div className="w-full bg-white py-section">
+    <div id="global-presence" className="w-full bg-white py-section scroll-mt-header">
       <div className="container h-fit! space-y-stack">
 
-        <h2 data-heading-effect className="section-title w-fit mx-auto text-[#00689F]">
+        <h2 data-heading-effect className="section-title w-fit mx-auto text-blue">
           Global Presence
         </h2>
 
@@ -62,10 +62,10 @@ const GlobalPresence = () => {
               href={loc.map}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#F7F8FF] border border-[#00689F20] hover:bg-[#86B039] rounded-2xl p-card flex gap-4 md:gap-5 relative overflow-hidden group transition-colors duration-300 cursor-pointer"
+              className="bg-tint border border-line hover:bg-green rounded-2xl p-card flex gap-4 md:gap-5 relative overflow-hidden group transition-colors duration-300 cursor-pointer"
             >
               {/* Image */}
-              <div className="relative size-24 md:size-[7.5rem] shrink-0 rounded-lg overflow-hidden bg-[#e2e8f0]">
+              <div className="relative size-24 md:size-[7.5rem] shrink-0 rounded-lg overflow-hidden bg-placeholder">
                 <Image
                   src={loc.img}
                   fill
@@ -77,10 +77,10 @@ const GlobalPresence = () => {
 
               {/* Content */}
               <div className="pr-10 min-w-0">
-                <h5 className="text-[#00689F] transition-colors duration-300 group-hover:text-white mb-1">
+                <h3 className="h5 text-blue transition-colors duration-300 group-hover:text-white mb-1">
                   {loc.city}
-                </h5>
-                <p className="text-[#00689F] text-sm md:text-base font-bold transition-colors duration-300 group-hover:text-white mb-1.5 flex flex-wrap gap-x-4">
+                </h3>
+                <p className="text-blue text-sm md:text-base font-bold transition-colors duration-300 group-hover:text-white mb-1.5 flex flex-wrap gap-x-4">
                   {loc.phone.map((num) => (
                     <span
                       key={num}
@@ -91,15 +91,15 @@ const GlobalPresence = () => {
                     </span>
                   ))}
                 </p>
-                <p className="text-[#657882] text-sm md:text-base leading-normal whitespace-pre-line transition-colors duration-300 group-hover:text-white/90">
+                <p className="text-body text-sm md:text-base leading-normal whitespace-pre-line transition-colors duration-300 group-hover:text-white/90">
                   {loc.address}
                 </p>
               </div>
 
               {/* Map Icon */}
               <div className="absolute top-3 right-3 md:top-4 md:right-4 size-7 rounded-md overflow-hidden center transition-transform duration-300 group-hover:scale-110">
-                <img src="/icons/map_bg.svg" className="absolute inset-0 size-full object-cover" alt="" />
-                <img src="/icons/location_target.svg" className="relative w-3.5" alt="" />
+                <img src="/icons/map_bg.svg" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" alt="" />
+                <img src="/icons/location_target.svg" width={14} height={14} className="relative w-3.5" alt="" />
               </div>
             </a>
           ))}

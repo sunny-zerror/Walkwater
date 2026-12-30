@@ -1,27 +1,30 @@
+// Shown beside the open menu. The three newest articles; update when a new one is published.
 export const recentInsights = [
   {
-    title: "Post Budget 2023 Quotes across various sectors",
-    date: "03 Jul, 2026",
-    image: "/images/homepage/insights/insight1.png",
-    href: "/insights/post-budget-2023",
+    title: "From Listing to Lasting: Building a High-Performing Team Beyond the IPO",
+    date: "09 Dec 2026",
+    image: "/images/insights/from-listing-to-lasting-building-a-high-performing-team-beyond-the-ipo.webp",
+    href: "/insights/from-listing-to-lasting-building-a-high-performing-team-beyond-the-ipo",
   },
   {
-    title: "Microsoft job cuts likely to hit India too",
-    date: "03 Jul, 2026",
-    image: "/images/homepage/insights/insight2.png",
-    href: "/insights/microsoft-job-cuts",
+    title: "The Strategic Evolution of India’s Pharma and Healthcare Companies in the Next Decade",
+    date: "01 Jul 2026",
+    image: "/images/insights/the-strategic-evolution-of-indias-pharma-and-healthcare-companies-in-the-next-decade.webp",
+    href: "/insights/the-strategic-evolution-of-indias-pharma-and-healthcare-companies-in-the-next-decade",
   },
   {
-    title: "No change in salary structure post-budget",
-    date: "03 Jul, 2026",
-    image: "/images/homepage/insights/insight3.png",
-    href: "/insights/salary-structure",
+    title: "ESG Leadership",
+    date: "06 Mar 2026",
+    image: "/images/insights/esg-leadership.webp",
+    href: "/insights/esg-leadership",
   },
 ];
 
+// section: first part of the address, used to mark the open page in the menu
 export const navItems = [
   {
     label: "About Us",
+    section: "/about",
     items: [
       {
         label: "Company",
@@ -51,6 +54,7 @@ export const navItems = [
   },
   {
     label: "Expertise",
+    section: "/expertise",
     items: [
       {
         label: "CEO and Board Search",
@@ -92,6 +96,7 @@ export const navItems = [
   },
   {
     label: "Industry Verticals",
+    section: "/industry",
     items: [
       {
         label: "Industrial, Energy & Process",
@@ -127,6 +132,7 @@ export const navItems = [
   },
   {
     label: "Insights",
+    section: "/insights",
     href: "/insights",
   },
 ];

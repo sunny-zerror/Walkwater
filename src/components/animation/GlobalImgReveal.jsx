@@ -1,7 +1,5 @@
 "use client"
 
-import { usePathname } from "next/navigation"
-import { useEffect } from "react"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -9,8 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 gsap.registerPlugin(ScrollTrigger)
 
 const GlobalImgReveal = () => {
-  const pathname = usePathname()
-
   useGSAP(() => {
 
     const ctx = gsap.context(() => {
@@ -61,7 +57,7 @@ const GlobalImgReveal = () => {
       ctx.revert()
     }
 
-  }, [pathname])
+  })
 
   return null
 }

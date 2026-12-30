@@ -10,10 +10,10 @@ const colours = [
 ];
 
 const Card = ({ title, icon, children }) => (
-  <article data-card className="flex flex-col rounded-2xl border border-[#00689F15] bg-[#F7F8FF] p-5 md:p-7 leading-relaxed text-[#657882]">
+  <article data-card className="flex flex-col rounded-2xl border border-line bg-tint p-5 md:p-7 leading-relaxed text-body">
     <div className="flex items-center gap-x-4">
-      <span className="size-13 shrink-0 center rounded-xl bg-[#86B039] text-[#ffffff]">{icon}</span>
-      <h3 className="text-[1.5rem]! text-[#00689F]">{title}</h3>
+      <span className="size-13 shrink-0 center rounded-xl bg-green text-[#ffffff]">{icon}</span>
+      <h3 className="text-[1.5rem]! text-blue">{title}</h3>
     </div>
     {children}
   </article>
@@ -23,10 +23,10 @@ const BrandEssence = () => (
   <section className="py-section bg-[#ffffff]">
     <div className="container h-fit!">
       <div className="text-center">
-        <h2 data-heading-effect className="section-title w-fit mx-auto text-[#00689F]">
+        <h2 data-heading-effect className="section-title w-fit mx-auto text-blue">
           Our Brand Essence & Logo
         </h2>
-        <p data-para-effect className="section-desc mt-4 font-bold! italic text-[#86B039]">
+        <p data-para-effect className="section-desc mt-4 font-bold! italic text-green">
           The design of our logo captures the essence of WalkWater brand and values
         </p>
         <div data-card className="mt-8 w-40 md:w-48 mx-auto">
@@ -39,7 +39,7 @@ const BrandEssence = () => (
           <dl className="mt-6 space-y-4">
             {colours.map((colour) => (
               <div key={colour.name}>
-                <dt className="text-[1.25rem] font-bold text-[#00689F]">{colour.name}</dt>
+                <dt className="text-[1.25rem] font-bold text-blue">{colour.name}</dt>
                 <dd className="mt-1">{colour.desc}</dd>
               </div>
             ))}
@@ -47,7 +47,7 @@ const BrandEssence = () => (
         </Card>
 
         <Card title="The Concentric Circles" icon={<ValueIcon name="rings" className="size-6" />}>
-          <svg viewBox="0 0 180 134" fill="none" stroke="#86B039" aria-hidden="true" className="my-8 md:my-auto w-[75%] mx-auto">
+          <svg viewBox="0 0 180 134" fill="none" aria-hidden="true" className="stroke-green my-8 md:my-auto w-[75%] mx-auto">
             {[[26, 22], [46, 35], [67, 50], [89, 66]].map(([rx, ry], i) => (
               <ellipse key={rx} cx="90" cy="67" rx={rx} ry={ry} className="animate-ripple motion-reduce:animate-none" style={{ animationDelay: `${i * 0.35}s` }} />
             ))}

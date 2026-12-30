@@ -1,10 +1,12 @@
 import React from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/common/SkeletonImage";
+import WaveBackground from "@/components/common/WaveBackground";
 
 const steps = [
   {
     title: "Deep Engagement",
     img: "/images/about/company/process/deep_engagement.jpg",
+    alt: "Consultant and client talking across a table with a laptop",
     points: [
       "Involvement at early stage",
       "Engage deeply with company leadership and key stakeholders",
@@ -15,6 +17,7 @@ const steps = [
   {
     title: "Advisory",
     img: "/images/about/company/process/advisory.jpg",
+    alt: "Chess pieces around a fallen king on a board",
     points: [
       "Advise leadership on market landscape",
       "Map relevant targets and communicate market knowledge",
@@ -25,6 +28,7 @@ const steps = [
   {
     title: "Execute",
     img: "/images/about/company/process/execute.jpg",
+    alt: "Hand signing a printed document with a pen",
     points: [
       "Develop important documents – Position specification documents",
       "Competency matrix, Opportunity Documents, Interview Architect",
@@ -35,6 +39,7 @@ const steps = [
   {
     title: "Closure",
     img: "/images/about/company/process/closure.jpg",
+    alt: "Two people in suits shaking hands",
     points: [
       "Advise Top Leadership on interviewing, assessment and communication",
       "Clearly manage candidate expectations",
@@ -46,8 +51,8 @@ const steps = [
 ];
 
 const SearchProcess = () => (
-  <section className="relative overflow-hidden bg-[#00689F] py-section text-white">
-    <Image src="/images/homepage/insights/insights_bg.svg" alt="" fill className="object-cover" />
+  <section className="relative overflow-clip bg-blue py-section text-white">
+    <WaveBackground />
 
     <div className="container h-fit! relative z-10 space-y-stack">
       <h2 data-heading-effect className="section-title w-fit mx-auto text-center">
@@ -59,22 +64,22 @@ const SearchProcess = () => (
           <li
             key={step.title}
             data-card
-            className="group relative isolate overflow-hidden rounded-2xl min-h-[24rem] md:min-h-fit md:aspect-16/9 flex flex-col justify-between gap-8 p-5 md:p-7 bg-[#0b1620]"
+            className="group relative isolate overflow-hidden rounded-2xl min-h-[24rem] md:min-h-fit md:aspect-16/9 flex flex-col justify-between gap-8 p-5 md:p-7 bg-navy"
           >
             <div data-card-media className="absolute inset-0 -z-20">
-              <Image
+              <SkeletonImage
                 src={step.img}
-                alt=""
+                alt={step.alt}
                 fill
                 sizes="(min-width: 768px) 48vw, 92vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </div>
             {/* Dark wash for legibility; on hover the brand green fades in over it */}
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#04121d] from-10% via-[#04121d]/75 via-55% to-black/15" />
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#86B039] from-15% via-[#86B039]/75 via-55% to-black/30 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy from-10% via-navy/75 via-55% to-navy/15" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-green from-15% via-green/75 via-55% to-navy/30 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-            <span className="w-fit rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-sm font-bold backdrop-blur-sm transition-colors duration-300 group-hover:bg-[#ffffff] group-hover:border-[#ffffff] group-hover:text-[#00689F]">
+            <span className="w-fit rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-sm font-bold backdrop-blur-sm transition-colors duration-300 group-hover:bg-[#ffffff] group-hover:border-[#ffffff] group-hover:text-blue">
               Step 0{i + 1}
             </span>
 
@@ -83,7 +88,7 @@ const SearchProcess = () => (
               <ul className="mt-4 space-y-1.5">
                 {step.points.map((point) => (
                   <li key={point} className="flex gap-3 leading-snug text-white/95">
-                    <span className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-[#86B039] transition-colors duration-300 group-hover:bg-[#ffffff]" />
+                    <span className="mt-[0.45em] size-1.5 shrink-0 rounded-full bg-green transition-colors duration-300 group-hover:bg-[#ffffff]" />
                     {point}
                   </li>
                 ))}

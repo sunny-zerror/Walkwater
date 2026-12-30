@@ -199,10 +199,10 @@ const Expertise = () => {
     <>
       <div className=" container h-fit! pt-12 md:pt-24  grid grid-cols-1 bg-white  md:grid-cols-2">
         <div className=" ">
-          <h2 data-heading-effect className="w-fit    text-[#00689F]">Our Expertise</h2>
+          <h2 data-heading-effect className="w-fit    text-blue">Our Expertise</h2>
         </div>
         <div className=" max-sm:mt-2 space-y-5 ">
-          <p data-para-effect className="section-desc text-[#657882]">
+          <p data-para-effect className="section-desc text-body">
             Connecting organizations with exceptional leaders who strengthen teams, accelerate growth, and create lasting value.
           </p>
           <Button label={"Explore Our Expertise"} />
@@ -212,79 +212,79 @@ const Expertise = () => {
         <div className="container sticky! top-0 w-full h-screen!  overflow-hidden">
 
           <div className="w-full h-full max-sm:scale-150 center">
-            <div className=" last_circ_paren opacity-0 size-[35vw] aspect-square border border-[#00000030] absolute flex items-end justify-center bg-[#00689F] rounded-full">
-              <div className="pulse_ring_2 absolute w-full h-full rounded-full bg-[#00689F] opacity-80"></div>
-              <div className=" last_1 opacity-0 size-[35vw] aspect-square border border-[#00000030] absolute bg-white/28 rounded-full"></div>
-              <div className="last_2 opacity-0 size-[35vw] aspect-square border border-[#00000030] absolute rounded-full bg-white/40 "></div>
-              <div className="last_3 opacity-0 size-[35vw] aspect-square border border-[#00000030] absolute rounded-full bg-white/70 "></div>
+            <div className=" last_circ_paren opacity-0 size-[35vw] aspect-square border border-navy/20 absolute flex items-end justify-center bg-blue rounded-full">
+              <div className="pulse_ring_2 absolute w-full h-full rounded-full bg-blue opacity-80"></div>
+              <div className=" last_1 opacity-0 size-[35vw] aspect-square border border-navy/20 absolute bg-white/28 rounded-full"></div>
+              <div className="last_2 opacity-0 size-[35vw] aspect-square border border-navy/20 absolute rounded-full bg-white/40 "></div>
+              <div className="last_3 opacity-0 size-[35vw] aspect-square border border-navy/20 absolute rounded-full bg-white/70 "></div>
             </div>
-            <div className=" outer_circ  scale-0 size-[35vw] aspect-square border border-[#00000030] absolute center rounded-full">
-              <div className=" inner_circ scale-0 absolute size-[1vw] aspect-square border border-[#00000030] bg-[#ffffff] rounded-full -translate-x-[4vw] translate-y-[-17vw]"></div>
-              <div className="inner_circ scale-0 absolute size-[4vw] aspect-square border border-[#00000030]  rounded-full bg-[#ffffff] grad_circle center -translate-x-[17.5vw]">
+            <div className=" outer_circ  scale-0 size-[35vw] aspect-square border border-navy/20 absolute center rounded-full">
+              <div className=" inner_circ scale-0 absolute size-[1vw] aspect-square border border-navy/20 bg-[#ffffff] rounded-full -translate-x-[4vw] translate-y-[-17vw]"></div>
+              <div className="inner_circ scale-0 absolute size-[4vw] aspect-square border border-navy/20  rounded-full bg-[#ffffff] grad_circle center -translate-x-[17.5vw]">
                 <div className="pulse_ring absolute w-full h-full rounded-full bg-[#ffffff] opacity-80"></div>
               </div>
-              <div className="inner_circ scale-0 absolute size-[4vw] aspect-square border border-[#00000030]  rounded-full bg-[#ffffff] grad_circle center translate-x-[8vw] translate-y-[15.5vw]">
+              <div className="inner_circ scale-0 absolute size-[4vw] aspect-square border border-navy/20  rounded-full bg-[#ffffff] grad_circle center translate-x-[8vw] translate-y-[15.5vw]">
                 <div className="pulse_ring absolute w-full h-full rounded-full bg-[#ffffff] opacity-80"></div>
               </div>
             </div>
-            <div className=" outer_circ  scale-0 size-[28vw] aspect-square border border-[#00000030] absolute center rounded-full">
-              <div className="inner_circ scale-0 absolute size-[2vw] aspect-square border border-[#00000030] bg-[#ffffff] rounded-full -translate-x-[10vw] translate-y-[10vw]"></div>
-              <div className="inner_circ scale-0 absolute size-[1.5vw] aspect-square border border-[#00000030] bg-[#ffffff] rounded-full translate-x-[5vw] translate-y-[-13vw]"></div>
+            <div className=" outer_circ  scale-0 size-[28vw] aspect-square border border-navy/20 absolute center rounded-full">
+              <div className="inner_circ scale-0 absolute size-[2vw] aspect-square border border-navy/20 bg-[#ffffff] rounded-full -translate-x-[10vw] translate-y-[10vw]"></div>
+              <div className="inner_circ scale-0 absolute size-[1.5vw] aspect-square border border-navy/20 bg-[#ffffff] rounded-full translate-x-[5vw] translate-y-[-13vw]"></div>
             </div>
-            <div className=" outer_circ  scale-0 size-[21vw] aspect-square border border-[#00000030] absolute center rounded-full">
-              <div className=" inner_circ scale-0 absolute size-[2vw] aspect-square border border-[#00000030] rounded-full center translate-x-[9.5vw] bg-[#ffffff] grad_circle translate-y-[-4.5vw]">
+            <div className=" outer_circ  scale-0 size-[21vw] aspect-square border border-navy/20 absolute center rounded-full">
+              <div className=" inner_circ scale-0 absolute size-[2vw] aspect-square border border-navy/20 rounded-full center translate-x-[9.5vw] bg-[#ffffff] grad_circle translate-y-[-4.5vw]">
                 <div className="pulse_ring absolute w-full h-full rounded-full bg-[#ffffff] opacity-80"></div>
               </div>
-              <div className=" inner_circ scale-0 absolute size-[1vw] aspect-square border border-[#00000030] bg-[#ffffff] rounded-full translate-x-[1.5vw] translate-y-[10.3vw]"></div>
+              <div className=" inner_circ scale-0 absolute size-[1vw] aspect-square border border-navy/20 bg-[#ffffff] rounded-full translate-x-[1.5vw] translate-y-[10.3vw]"></div>
             </div>
-            <div className=" outer_circ  scale-0 size-[14vw] aspect-square border border-[#00000030] absolute center rounded-full">
-              <div className="inner_circ scale-0 absolute size-[2vw] aspect-square border border-[#00000030] bg-[#ffffff] rounded-full -translate-x-[5vw] translate-y-[-4.9vw]"></div>
+            <div className=" outer_circ  scale-0 size-[14vw] aspect-square border border-navy/20 absolute center rounded-full">
+              <div className="inner_circ scale-0 absolute size-[2vw] aspect-square border border-navy/20 bg-[#ffffff] rounded-full -translate-x-[5vw] translate-y-[-4.9vw]"></div>
             </div>
-            <div className=" outer_circ outer_center scale-0 size-[7vw] aspect-square border border-[#00000030] absolute center rounded-full">
-              <div className="inner_circ scale-0 absolute size-[1vw] aspect-square border border-[#00000030] rounded-full center translate-y-[3.35vw] bg-[#ffffff] grad_circle translate-x-[0.5vw]">
+            <div className=" outer_circ outer_center scale-0 size-[7vw] aspect-square border border-navy/20 absolute center rounded-full">
+              <div className="inner_circ scale-0 absolute size-[1vw] aspect-square border border-navy/20 rounded-full center translate-y-[3.35vw] bg-[#ffffff] grad_circle translate-x-[0.5vw]">
                 <div className="pulse_ring absolute w-full h-full rounded-full bg-[#ffffff] opacity-80"></div>
               </div>
             </div>
           </div>
 
           <div className="left_1 space-y-4 absolute md:w-[32rem] z-10 top-[15%] md:top-[25%] left-0 padding">
-            <h4  className="text-[#00689F]">CEO and Board Search</h4>
-            <p className="text-[#657882] leading-tight text-lg">
+            <h4  className="text-blue">CEO and Board Search</h4>
+            <p className="text-body leading-tight text-lg">
               The rise of newer sectors and areas which never existed a few years ago, has made the nature of CEO's role much more unpredictable....
             </p>
           </div>
 
           <div className="left_2 space-y-4 absolute md:w-[32rem] z-10 top-[15%] md:top-[25%] left-0 padding">
-            <h4 className="text-[#00689F]">Talent Advisory</h4>
-            <p className="text-[#657882] leading-tight text-lg">
+            <h4 className="text-blue">Talent Advisory</h4>
+            <p className="text-body leading-tight text-lg">
               Organizations at different stages are seeking information about talent trends, market compensation, talent related sector specific data....
             </p>
           </div>
 
           <div className="left_3 space-y-4 absolute md:w-[32rem] z-10 top-[15%] md:top-[25%] left-0 padding">
-            <h4 className="text-[#00689F]">Diversity</h4>
-            <p className="text-[#657882] leading-tight text-lg">
+            <h4 className="text-blue">Diversity</h4>
+            <p className="text-body leading-tight text-lg">
               India being a country of many languages and ethnicities makes for a very complex yet a very compelling landscape, for understanding the....
             </p>
           </div>
 
           <div className="right_1 space-y-4 absolute md:w-[32rem] z-10 bottom-[15%] md:bottom-[25%] max-sm:left-0 md:right-0 padding">
-            <h4 className="text-[#00689F]">Talent Core</h4>
-            <p  className="text-[#657882] leading-tight text-lg">
+            <h4 className="text-blue">Talent Core</h4>
+            <p  className="text-body leading-tight text-lg">
               Talent Core is WalkWater's specialized Executive Search offering for Core Talent of the organization. Every single organization needs right....
             </p>
           </div>
 
           <div className="right_2 space-y-4 absolute md:w-[32rem] z-10 bottom-[15%] md:bottom-[25%] max-sm:left-0 md:right-0 padding">
-            <h4 className="text-[#00689F]">Entrepreneurial Services</h4>
-            <p className="text-[#657882] leading-tight text-lg">
+            <h4 className="text-blue">Entrepreneurial Services</h4>
+            <p className="text-body leading-tight text-lg">
               Start-ups are rewriting the rules of business, finding new ways to solve old problems. Driving growth in such a set-up requires leaders who are....
             </p>
           </div>
 
           <div className="right_3 space-y-4 absolute md:w-[32rem] z-10 bottom-[15%] md:bottom-[25%] max-sm:left-0 md:right-0 padding">
-            <h4 className="text-[#00689F]">PE & VC</h4>
-            <p className="text-[#657882] leading-tight text-lg">
+            <h4 className="text-blue">PE & VC</h4>
+            <p className="text-body leading-tight text-lg">
               The Private Equity and Venture Capital industry has been active in India since 1990s. With the high growth rate of India economy, the PE and VC....
             </p>
           </div>

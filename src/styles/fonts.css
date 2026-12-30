@@ -3,7 +3,7 @@
 @font-face {
   font-family: "constantia-web";
   font-display: swap;
-  src: url(../../public/fonts/constantia.ttf);
+  src: url(../../public/fonts/constantia.woff2) format("woff2"), url(../../public/fonts/constantia.ttf) format("truetype");
 }
 html,
 body {
@@ -47,13 +47,21 @@ h2 {
 .section-title{
   font-size: 3.5rem;
 }
+/* h2 of a block on the inner pages (About, Expertise, Industry, Insights, Contact) */
+.page-title {
+  text-wrap: balance;
+}
+.page-title,
 h3 {
   font-size: 2.5rem;
 }
-h4 {
+/* .h4 and .h5 give another heading level that size, so the levels can stay in order */
+h4,
+.h4 {
   font-size: 2rem;
 }
-h5 {
+h5,
+.h5 {
   font-size: 1.75rem;
 }
 h6,
@@ -68,6 +76,13 @@ h6,
   text-wrap: pretty;
 }
 
+/* Running text of the inner pages */
+.page-text{
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
 @media (max-width:750px) {
   h1 {
   font-size: 2.5rem;
@@ -78,13 +93,18 @@ h2 {
 .section-title{
   font-size: 2.25rem;
 }
+.page-title{
+  font-size: 1.75rem;
+}
 h3 {
   font-size: 2rem;
 }
-h4 {
+h4,
+.h4 {
   font-size: 1.75rem;
 }
-h5 {
+h5,
+.h5 {
   font-size: 1.5rem;
 }
 h6,

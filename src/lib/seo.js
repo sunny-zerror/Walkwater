@@ -20,11 +20,13 @@ export function createMetadata({
   image = siteConfig.ogImage,
   keywords = siteConfig.keywords,
   type = "website",
+  publishedTime,
   noIndex = false,
 } = {}) {
   const url = absoluteUrl(path);
   const imageUrl = absoluteUrl(image);
   const pageTitle = title || siteConfig.name;
+  const isDefaultImage = image === siteConfig.ogImage;
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -48,6 +50,7 @@ export function createMetadata({
     },
     openGraph: {
       type,
+      ...(publishedTime ? { publishedTime } : {}),
       locale: siteConfig.locale,
       siteName: siteConfig.name,
       title: pageTitle,
@@ -56,8 +59,7 @@ export function createMetadata({
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
+          ...(isDefaultImage ? { width: 1200, height: 630 } : {}),
           alt: pageTitle,
         },
       ],
@@ -71,9 +73,6 @@ export function createMetadata({
     icons: {
       icon: "/favicon.ico",
       shortcut: "/favicon.ico",
-    },
-    other: {
-      image_src: imageUrl,
     },
   };
 }
@@ -91,9 +90,14 @@ export function createRootMetadata() {
 export function createPageMetadata(path) {
   const page = getPageSeo(path);
 
-  return createMetadata({
+  const metadata = createMetadata({
     title: page.title,
     description: page.description,
     path: page.path,
+    image: page.img,
+    noIndex: page.noIndex,
   });
+
+  // The root layout adds the brand name to every page below it, but not to the home page itself
+  return page.path === "/" ? { ...metadata, title: `${siteConfig.name} | ${page.title}` } : metadata;
 }

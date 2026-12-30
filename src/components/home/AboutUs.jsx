@@ -13,15 +13,15 @@ const AboutUs = () => (
   <section id="about" className="py-section scroll-mt-header">
     <div className="container h-fit!">
       <div className="max-w-[60rem] mx-auto text-center">
-        <h2 data-heading-effect className="section-title w-fit mx-auto text-[#00689F]">
+        <h2 data-heading-effect className="section-title w-fit mx-auto text-blue">
           We are on a mission
         </h2>
-        <p data-para-effect className="section-desc mt-4 font-bold! italic text-[#86B039]">
+        <p data-para-effect className="section-desc mt-4 font-bold! italic text-green">
           “To be a world-class Institution and Trusted Partner, fulfilling leadership needs of our clients, globally.”
         </p>
         <div className="mt-6 space-y-3">
           {paragraphs.map((text) => (
-            <p key={text} data-para-effect className="section-desc italic text-[#657882]">
+            <p key={text} data-para-effect className="section-desc italic text-body">
               {text}
             </p>
           ))}

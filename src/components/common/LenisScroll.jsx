@@ -1,15 +1,10 @@
 "use client";
 import React, { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { usePathname } from "next/navigation";
 
+// Smooth scrolling. SiteLayout decides where each page opens.
 export default function LenisScroll({ children }) {
   const lenis = useRef(null);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    if (lenis.current) lenis.current.scrollTo(0, { immediate: true });
-  }, [pathname]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

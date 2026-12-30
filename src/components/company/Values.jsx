@@ -1,5 +1,6 @@
 import React from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/common/SkeletonImage";
+import WaveBackground from "@/components/common/WaveBackground";
 import ValueIcon from "./ValueIcon";
 
 const values = [
@@ -7,43 +8,49 @@ const values = [
     title: "Passion",
     icon: "grid",
     img: "/images/about/company/values/passion.jpg",
+    alt: "Man in a suit celebrating good news at his laptop",
     desc: "We are passionate about our work and our customers – both clients and candidates. Passion is central to our culture and we are constantly driven to be the best in what we do.",
   },
   {
     title: "Commitment",
     icon: "diagonals",
     img: "/images/about/company/values/commitment.jpg",
+    alt: "Team members stacking their hands together",
     desc: "We are accountable always, and committed to deliver consistently at every step. We are customer focused and own the process.",
   },
   {
     title: "Inspirational",
     icon: "arcs",
     img: "/images/about/company/values/inspirational.jpg",
+    alt: "Speaker addressing a full auditorium",
     desc: "Seeking inspiration from life and every interaction and trying to be inspirational is what we strive for. Every interaction can lead to a new beginning.",
   },
   {
     title: "Forward Looking",
     icon: "rings",
     img: "/images/about/company/values/forward_looking.jpg",
+    alt: "Hand holding a lens that brings the horizon into focus",
     desc: "Our vision is to transform the talent business. We will always think future ahead and how we can constantly do better.",
   },
   {
     title: "Innovative",
     icon: "rays",
     img: "/images/about/company/values/innovative.jpg",
+    alt: "Glowing light bulb on a dark surface",
     desc: "We have innovated in our process, our delivery and our engagements. We will continue to disrupt, challenge the status quo and think out of the box.",
   },
   {
     title: "Integrity",
     icon: "dots",
     img: "/images/about/company/values/integrity.jpg",
+    alt: "Statue of Lady Justice holding scales",
     desc: "We will always live by the rules in everything we do. Doing the right thing always, is non-negotiable.",
   },
 ];
 
 const Values = () => (
-  <section className="relative overflow-hidden bg-[#00689F] py-section text-white">
-    <Image src="/images/homepage/insights/insights_bg.svg" alt="" fill className="object-cover" />
+  <section className="relative overflow-clip bg-blue py-section text-white">
+    <WaveBackground />
 
     <div className="container h-fit! relative z-10 space-y-stack">
       <h2 data-heading-effect className="section-title w-fit mx-auto text-center">Our Values</h2>
@@ -54,19 +61,19 @@ const Values = () => (
             key={value.title}
             data-card
             tabIndex={0}
-            className="group relative isolate overflow-hidden rounded-2xl min-h-[20rem] md:min-h-fit md:aspect-8/7 flex flex-col justify-between gap-8 p-5 md:p-7 bg-[#0b1620] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffffff]"
+            className="group relative isolate overflow-hidden rounded-2xl min-h-[20rem] md:min-h-fit md:aspect-8/7 flex flex-col justify-between gap-8 p-5 md:p-7 bg-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffffff]"
           >
             <div data-card-media className="absolute inset-0 -z-20">
-              <Image
+              <SkeletonImage
                 src={value.img}
-                alt=""
+                alt={value.alt}
                 fill
                 sizes="(min-width: 768px) 32vw, 92vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </div>
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 from-5% via-black/35 via-50% to-black/10 [@media(hover:none)]:via-black/65" />
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#86B039] from-25% via-[#86B039]/70 via-60% to-black/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy/90 from-5% via-navy/35 via-50% to-navy/10 [@media(hover:none)]:via-navy/65" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-green from-25% via-green/70 via-60% to-navy/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" />
 
             <ValueIcon name={value.icon} className="size-12 md:size-14 transition-transform duration-700 ease-out group-hover:rotate-90 motion-reduce:transition-none" />
 

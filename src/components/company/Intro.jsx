@@ -4,10 +4,10 @@ const Intro = () => (
   <section className="py-section bg-[#ffffff]">
     <div className="container h-fit!">
       <div className="max-w-[60rem] mx-auto text-center">
-        <p data-para-effect className="section-desc md:text-[1.5rem]! font-bold! italic text-[#86B039]">
+        <p data-para-effect className="section-desc md:text-[1.5rem]! font-bold! italic text-green">
           “Leadership is the capacity to translate vision into reality.”
         </p>
-        <div className="mt-6 space-y-3 [&>p]:italic [&>p]:text-[#657882]">
+        <div className="mt-6 space-y-3 [&>p]:italic [&>p]:text-body">
           <p data-para-effect className="section-desc">
             The WalkWater team brings a unique mix of strengths – <strong>Intensive Client Partnering, Deep Domain Knowledge and Global Coverage</strong>; this coupled with a drive to excel, and a constant focus on values, provides an unparalleled experience to our clients.
           </p>

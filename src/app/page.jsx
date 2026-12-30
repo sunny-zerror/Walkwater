@@ -1,32 +1,27 @@
 import Hero from "@/components/home/Hero";
 import AboutUs from "@/components/home/AboutUs";
-import { createPageMetadata } from "@/lib/seo";
+import BusinessImpact from "@/components/home/BusinessImpact";
+import WhatWeDo from "@/components/home/WhatWeDo";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
 import IndustryVerticals from "@/components/home/IndustryVerticals";
-import Leadership from "@/components/home/Leadership";
-import Testimonials from "@/components/home/Testimonials";
 import Insights from "@/components/home/Insights";
 import GlobalPresence from "@/components/home/GlobalPresence";
-import WhatWeDo from "@/components/home/WhatWeDo";
-import BusinessImpact from "@/components/home/BusinessImpact";
-import WhyChooseUs from "@/components/home/WhyChooseUs";
+import { latestInsights } from "@/lib/insights";
+import { createPageMetadata } from "@/lib/seo";
 
-const HomePage = () => {
-  return (
-    <>
+const HomePage = () => (
+  <>
     <Hero />
-      <AboutUs />
-      <BusinessImpact />
-      <WhatWeDo/>
-      <WhyChooseUs />
-      <IndustryVerticals/>
-      <Insights />
-      <GlobalPresence />
-    </>
-  );
-};
+    <AboutUs />
+    <BusinessImpact />
+    <WhatWeDo />
+    <WhyChooseUs />
+    <IndustryVerticals />
+    <Insights insights={latestInsights(8)} />
+    <GlobalPresence />
+  </>
+);
 
 export default HomePage;
 
-export async function generateMetadata() {
-  return createPageMetadata("/");
-}
+export const metadata = createPageMetadata("/");

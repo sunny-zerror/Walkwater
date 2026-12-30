@@ -9,10 +9,15 @@ import AutoplayVideo from '../common/AutoplayVideo'
 import React, { useRef } from 'react'
 gsap.registerPlugin(ScrollTrigger)
 
-const verticalLinks = [
-  { label: "Case Studies", href: "/" },
-  { label: "Industry & Talent Insights", href: "/" },
-  { label: "Sub Sectors of Expertise", href: "/" },
+// The three links on each card open the matching part of that industry's page
+const linksFor = (href, hasCaseStudies = true) => [
+  ...(hasCaseStudies ? [
+    { label: "Case Studies", href: `${href}#case-studies` },
+    { label: "Industry & Talent Insights", href: `${href}#talent-insights` },
+  ] : [
+    { label: "Industry & Talent Insights", href: "/insights/category/bfsi" },
+  ]),
+  { label: "Sub Sectors of Expertise", href: `${href}#sub-sectors` },
 ]
 
 const data = [
@@ -22,8 +27,8 @@ const data = [
     desc: "Expertise finds leaders who drive change and ensure growth.",
     video: "/videos/verticals/industry.mp4",
     poster: "/videos/verticals/posters/industry.jpg",
-    links: verticalLinks,
-    href: "/",
+    links: linksFor("/industry/industrial-energy-process"),
+    href: "/industry/industrial-energy-process",
   },
   {
     id: 2,
@@ -31,8 +36,8 @@ const data = [
     desc: "Finding exceptional talent to accelerate business transformation.",
     video: "/videos/verticals/technology.mp4",
     poster: "/videos/verticals/posters/technology.jpg",
-    links: verticalLinks,
-    href: "/",
+    links: linksFor("/industry/technology-digital"),
+    href: "/industry/technology-digital",
   },
   {
     id: 3,
@@ -40,8 +45,8 @@ const data = [
     desc: "Helping brands find leaders who inspire growth and customer loyalty.",
     video: "/videos/verticals/retail.mp4",
     poster: "/videos/verticals/posters/retail.jpg",
-    links: verticalLinks,
-    href: "/",
+    links: linksFor("/industry/consumer-retail-media"),
+    href: "/industry/consumer-retail-media",
   },
   {
     id: 4,
@@ -49,8 +54,8 @@ const data = [
     desc: "Helping healthcare businesses build stronger leadership teams.",
     video: "/videos/verticals/pharma.mp4",
     poster: "/videos/verticals/posters/pharma.jpg",
-    links: verticalLinks,
-    href: "/",
+    links: linksFor("/industry/pharma-healthcare"),
+    href: "/industry/pharma-healthcare",
   },
   {
     id: 5,
@@ -58,15 +63,15 @@ const data = [
     desc: "Connecting financial organizations with leaders who drive growth and innovation.",
     video: "/videos/verticals/business.mp4",
     poster: "/videos/verticals/posters/business.jpg",
-    links: verticalLinks,
-    href: "/",
+    links: linksFor("/industry/banking-financial-services", false),
+    href: "/industry/banking-financial-services",
   },
 ]
 
 // Green arrow badge that slides its arrow through while the row is hovered
 const LinkItem = ({ link, linkClassName }) => (
   <li className="group/item flex items-center w-fit gap-x-3">
-    <span className="relative size-5 shrink-0 center overflow-hidden rounded-full bg-[#86B039] text-white">
+    <span className="relative size-5 shrink-0 center overflow-hidden rounded-full bg-green text-white">
       <RiArrowRightLine size={12} className="transition-transform duration-300 group-hover/item:translate-x-[180%]" />
       <RiArrowRightLine size={12} className="absolute -translate-x-[180%] transition-transform duration-300 group-hover/item:translate-x-0" />
     </span>
@@ -78,13 +83,13 @@ const IndustryVerticals = () => {
 
   const containerRef = useRef()
 
+  // The stacking itself is plain position: sticky. This only shrinks each card while the next one slides over it
   useGSAP(() => {
-    let mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
     mm.add("(min-width: 768px)", () => {
-      const slides = gsap.utils.toArray(".slide");
-
       const tl = gsap.timeline({
+        defaults: { ease: "none" },
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
@@ -93,28 +98,7 @@ const IndustryVerticals = () => {
         },
       });
 
-      slides.forEach((slide, i) => {
-        if (i !== 0) {
-          tl.to(slide, {
-            top: 0,
-            ease: "none",
-          });
-        }
-
-        if (i > 0) {
-          tl.to(
-            slides[i - 1],
-            {
-              scale: 0.8,
-              ease: "none",
-            },
-            "<"
-          );
-        }
-      });
-
-      // Hold on the last card, so it has fully landed before the section scrolls away
-      tl.to({}, { duration: 0.4 });
+      gsap.utils.toArray(".slide").slice(0, -1).forEach((slide) => tl.to(slide, { scale: 0.8 }));
     });
 
     return () => mm.revert();
@@ -122,69 +106,74 @@ const IndustryVerticals = () => {
 
 
   return (
-    <div ref={containerRef} className='relative md:h-[400vh] w-full'>
-      {/* Desktop: one sticky screen. Top padding clears the fixed header, the bottom matches the side gutter,
-          and the stack takes whatever height is left.
-          --u is 1rem, but shrinks on short screens (2.3% of the height), so text, gaps and the button always fit */}
-      <div className=" container max-sm:px-0! relative w-full md:h-svh! md:[--u:min(1rem,2.3svh)] flex flex-col gap-y-stack md:gap-y-[calc(1.75*var(--u))] pt-section md:pt-[calc(var(--spacing-header)+var(--u))] pb-[calc(var(--spacing-section)/2)] md:pb-[calc(2*var(--u))] mb-[calc(var(--spacing-section)/2)] md:sticky! md:top-0">
-        <div className="max-sm:px-4 text-center shrink-0">
-          <h2 data-heading-effect data-heading-start="top bottom" className="section-title md:text-[calc(3.5*var(--u))]! w-fit mx-auto text-[#00689F]">Industries We Serve</h2>
-        </div>
+    // Desktop: the heading and the cards share one grid cell and stick on their own. The section ends right under
+    // the last card, so everything lets go together the moment that card lands, with no empty scroll after it.
+    // --u is 1rem, but shrinks on short screens (2.3% of the height), so text, gaps and the button always fit.
+    // --card-top is where cards stick: below the fixed header and the heading. --card-h fills the screen from there
+    <div
+      ref={containerRef}
+      data-video-group
+      className='relative w-full mb-[calc(var(--spacing-section)/2)] max-md:pt-section max-md:pb-[calc(var(--spacing-section)/2)] md:grid md:[--u:min(1rem,2.3svh)] md:[--card-top:calc(var(--spacing-header)+6.6*var(--u))] md:[--card-h:calc(100svh-var(--card-top)-2*var(--u))]'
+    >
+      <div className="container max-md:h-fit! md:h-svh! max-md:mb-stack md:col-start-1 md:row-start-1 md:sticky! md:top-0 md:pt-[calc(var(--spacing-header)+var(--u))] text-center">
+        <h2 data-heading-effect data-heading-start="top bottom" className="section-title md:text-[calc(3.5*var(--u))]! w-fit mx-auto text-blue">Industries We Serve</h2>
+      </div>
 
-        {/* DESKTOP STACK */}
-        <div data-card className="flex-1 min-h-0 hidden md:block w-full relative overflow-hidden rounded-3xl">
+      {/* DESKTOP STACK */}
+      <div className="container h-fit! hidden md:block md:col-start-1 md:row-start-1 pt-(--card-top) pb-[calc(2*var(--u))]">
+        <div data-card className="flex flex-col gap-y-[calc(2*var(--u))]">
           {data.map((item, i) => (
-            <div key={i} style={i === 0 ? undefined : { zIndex: i }} className={` slide ${i === 0 ? "relative" : "absolute inset-x-0 top-full"} h-full p-[calc(2.25*var(--u))] grid grid-cols-2 gap-x-10 lg:gap-x-16 bg-[#F7F8FF] border border-[#00689F20] rounded-3xl`}>
+            <div key={i} className="slide sticky top-(--card-top) h-(--card-h) p-[calc(2.25*var(--u))] grid grid-cols-2 gap-x-10 lg:gap-x-16 bg-tint border border-line rounded-3xl">
               <div className={`min-h-0 flex flex-col gap-y-[calc(1.25*var(--u))] justify-between ${i % 2 === 0 ? "" : "order-2"}`}>
                 <div className="flex flex-col gap-y-[var(--u)]">
-                  <h3 className='text-[calc(2.5*var(--u))]! text-[#00689F]'>{item.title}</h3>
-                  <p className='text-[calc(1.125*var(--u))] leading-snug text-[#657882]'>{item.desc}</p>
+                  <h3 className='text-[calc(2.5*var(--u))]! text-blue'>{item.title}</h3>
+                  <p className='text-[calc(1.125*var(--u))] leading-snug text-body'>{item.desc}</p>
                   <ul className="space-y-[calc(0.6*var(--u))]">
                     {item.links.map((link, j) => (
-                      <LinkItem key={j} link={link} linkClassName="text-[#00689F] text-[calc(1.25*var(--u))] leading-normal font-bold hover:underline underline-offset-4" />
+                      <LinkItem key={j} link={link} linkClassName="text-blue text-[calc(1.25*var(--u))] leading-normal font-bold transition-colors hover:text-green hover:underline underline-offset-4" />
                     ))}
                   </ul>
                 </div>
-                <Button label="Explore More" href={item.href} theme="green" size="lg" />
+                <Button label="Explore More" ariaLabel={`Explore more: ${item.title}`} href={item.href} theme="green" size="lg" />
               </div>
-              <div className="h-full min-h-0 relative overflow-hidden rounded-xl bg-[#E8EDF1]">
-                <AutoplayVideo poster={item.poster} className="w-full h-full object-cover">
+              <div className="h-full min-h-0 relative overflow-hidden rounded-xl bg-placeholder">
+                <AutoplayVideo lazy poster={item.poster} className="w-full h-full object-cover">
                   <source src={item.video} type="video/mp4" />
                 </AutoplayVideo>
               </div>
             </div>
           ))}
         </div>
+      </div>
 
-        {/* MOBILE SWIPER */}
-        <div className="md:hidden w-full relative">
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 px-4 w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            {data.map((item, i) => (
-              <div
-                key={i}
-                data-card
-                className="snap-center shrink-0 w-[80vw] h-auto"
-              >
-                <div className="bg-[#F7F8FF] border border-[#00689F20] rounded-2xl w-full h-full flex flex-col overflow-hidden">
-                  <div className="w-full aspect-4/3 relative shrink-0 overflow-hidden bg-[#E8EDF1]">
-                    <AutoplayVideo poster={item.poster} className="w-full h-full object-cover">
-                      <source src={item.video} type="video/mp4" />
-                    </AutoplayVideo>
-                  </div>
-                  <div className="p-5 flex flex-col gap-y-3 flex-1">
-                    <h4 className="text-[#00689F]   ">{item.title}</h4>
-                    <p className="text-[#657882]  leading-tight">{item.desc}</p>
-                    <ul className="space-y-2">
-                      {item.links.map((link, j) => (
-                        <LinkItem key={j} link={link} linkClassName="text-[#00689F] font-bold" />
-                      ))}
-                    </ul>
-                    <Button label="Explore More" href={item.href} theme="green" className="mt-auto" />
-                  </div>
+      {/* MOBILE SWIPER */}
+      <div className="md:hidden w-full relative">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 px-4 w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          {data.map((item, i) => (
+            <div
+              key={i}
+              data-card
+              className="snap-center shrink-0 w-[80vw] h-auto"
+            >
+              <div className="bg-tint border border-line rounded-2xl w-full h-full flex flex-col overflow-hidden">
+                <div className="w-full aspect-4/3 relative shrink-0 overflow-hidden bg-placeholder">
+                  <AutoplayVideo lazy poster={item.poster} className="w-full h-full object-cover">
+                    <source src={item.video} type="video/mp4" />
+                  </AutoplayVideo>
+                </div>
+                <div className="p-5 flex flex-col gap-y-3 flex-1">
+                  <h3 className="h4 text-blue">{item.title}</h3>
+                  <p className="text-body  leading-tight">{item.desc}</p>
+                  <ul className="space-y-2">
+                    {item.links.map((link, j) => (
+                      <LinkItem key={j} link={link} linkClassName="text-blue font-bold" />
+                    ))}
+                  </ul>
+                  <Button label="Explore More" ariaLabel={`Explore more: ${item.title}`} href={item.href} theme="green" className="mt-auto" />
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

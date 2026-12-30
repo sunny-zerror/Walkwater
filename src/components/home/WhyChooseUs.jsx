@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/common/SkeletonImage";
+import WaveBackground from "@/components/common/WaveBackground";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import { RiAddLine, RiBookOpenLine, RiGlobalLine, RiServiceLine, RiSubtractLine } from "@remixicon/react";
 
@@ -10,18 +11,21 @@ const reasons = [
     desc: "Our intensive client partnering approach involves a deep understanding of client requirements, appreciating their business, context and culture and combining this with actionable insight from the market. Whether a fast evolving start up, a global MNC or an Indian Business House, our consultants are able to quickly adapt to changing needs and deliver quick results.",
     Icon: RiServiceLine,
     img: "/images/homepage/why_choose_us/client_partnering.jpg",
+    alt: "Water poured into cupped hands",
   },
   {
     title: "Domain Knowledge",
     desc: "Each industry operates with its own set of technical and business nuances and context. A clear understanding of the domain is critical for finding the right leaders. The WalkWater team consists of industry experts with an in-depth understanding of specific domains, strong network of relationships and a consultative approach to advising clients on changing trends in their sectors. Many of our Practice Leaders started their careers in the industry sectors they now lead, at WalkWater and this is a key differentiator.",
     Icon: RiBookOpenLine,
     img: "/images/homepage/why_choose_us/domain_knowledge.jpg",
+    alt: "Water droplet above spreading ripples",
   },
   {
     title: "Global Coverage",
     desc: "Since inception, one of the stated goals of WalkWater has been to provide global coverage to all our clients, which means access to talent worldwide and execute searches globally. WalkWater has successfully closed searches in multiple global locations – South East Asia, Russia, the Middle East, Europe and the United States.",
     Icon: RiGlobalLine,
     img: "/images/homepage/why_choose_us/global_coverage.jpg",
+    alt: "Globe of the Earth in soft blue light",
   },
 ];
 
@@ -41,8 +45,8 @@ const WhyChooseUs = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#00689F] py-section text-white">
-      <Image src="/images/homepage/insights/insights_bg.svg" alt="" fill className="object-cover" />
+    <section className="relative overflow-clip bg-blue py-section text-white">
+      <WaveBackground />
 
       <div className="container h-fit! relative z-10 space-y-stack">
         <h2 data-heading-effect className="section-title w-fit mx-auto text-center">
@@ -52,12 +56,12 @@ const WhyChooseUs = () => {
         <div className="grid grid-cols-1 md:grid-cols-[8fr_9fr] gap-x-[4.5rem] gap-y-8">
           {/* Photos are stacked; the active one fades in while settling from a slight zoom.
               On desktop the frame has no height of its own, so it always matches the reasons beside it */}
-          <div data-card className="relative aspect-square md:aspect-auto overflow-hidden rounded-2xl bg-[#005a8a]">
+          <div data-card className="relative aspect-square md:aspect-auto overflow-hidden rounded-2xl bg-placeholder">
             {reasons.map((item, i) => (
-              <Image
+              <SkeletonImage
                 key={item.title}
                 src={item.img}
-                alt=""
+                alt={item.alt}
                 fill
                 sizes="(min-width: 768px) 45vw, 92vw"
                 className={`object-cover transition-[opacity,scale] duration-1000 ease-out ${shown === i ? "opacity-100 scale-100" : "opacity-0 scale-110"}`}
@@ -74,7 +78,7 @@ const WhyChooseUs = () => {
                   data-card
                   className={`border-white/25 ${i > 0 ? "pt-8 md:pt-10" : ""} ${i < reasons.length - 1 ? "border-b pb-8 md:pb-10" : ""}`}
                 >
-                  <h5>
+                  <h3 className="h5">
                     <button
                       type="button"
                       id={`why-trigger-${i}`}
@@ -85,12 +89,12 @@ const WhyChooseUs = () => {
                     >
                       <item.Icon className="size-8 shrink-0" aria-hidden="true" />
                       <span className="flex-1">{item.title}</span>
-                      <span className={`relative size-10 shrink-0 center rounded-full border border-white/20 bg-white/10 transition-colors duration-300 group-hover:bg-white/25 ${isOpen ? "text-white" : "text-[#B4DD62]"}`}>
+                      <span className={`relative size-10 shrink-0 center rounded-full border transition-colors duration-300 ${isOpen ? "border-green bg-green" : "border-white/20 bg-white/10 group-hover:bg-green group-hover:border-green"}`}>
                         <RiAddLine size={20} aria-hidden="true" className={`absolute transition-all duration-500 ${isOpen ? "opacity-0 rotate-90" : "opacity-100 rotate-0"}`} />
                         <RiSubtractLine size={20} aria-hidden="true" className={`absolute transition-all duration-500 ${isOpen ? "opacity-100 rotate-0" : "opacity-0 -rotate-90"}`} />
                       </span>
                     </button>
-                  </h5>
+                  </h3>
                   <div
                     id={`why-panel-${i}`}
                     role="region"

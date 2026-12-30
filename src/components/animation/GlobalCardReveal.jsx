@@ -1,6 +1,5 @@
 "use client"
 
-import { usePathname } from "next/navigation"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -14,8 +13,6 @@ const MAX_STAGGER_STEPS = 3
 // follow each other; stacked cards on mobile reveal one by one.
 // An optional data-card-media wrapper inside a card settles from a slight zoom at the same time.
 const GlobalCardReveal = () => {
-  const pathname = usePathname()
-
   useGSAP(() => {
     const mm = gsap.matchMedia()
 
@@ -51,7 +48,7 @@ const GlobalCardReveal = () => {
     mm.add("(prefers-reduced-motion: no-preference) and (max-width: 767.98px)", reveal)
 
     return () => mm.revert()
-  }, { dependencies: [pathname], revertOnUpdate: true })
+  })
 
   return null
 }

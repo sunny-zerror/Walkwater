@@ -3,8 +3,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/dist/ScrollTrigger'
 import { useGSAP } from '@gsap/react';
-import { hasNavigated, finishHeroIntro } from '../common/PageTransition';
+import { hasNavigated, finishHeroIntro } from '@/utils/navigation';
 import AutoplayVideo from '../common/AutoplayVideo';
+import PageReady from '../common/PageReady';
 import { RiVolumeMuteLine, RiVolumeUpLine } from '@remixicon/react';
 import Image from 'next/image';
 gsap.registerPlugin(ScrollTrigger)
@@ -29,6 +30,17 @@ const Hero = () => {
   const [showCue, setShowCue] = useState(true)
   const [isMuted, setIsMuted] = useState(true)
   const [introDone, setIntroDone] = useState(hasNavigated)
+  const [preload, setPreload] = useState("metadata")
+
+  useEffect(() => {
+    const load = () => setPreload("auto")
+    if (document.readyState === "complete") {
+      load()
+      return
+    }
+    window.addEventListener("load", load, { once: true })
+    return () => window.removeEventListener("load", load)
+  }, [])
 
   useEffect(() => {
     if (hasNavigated) return
@@ -231,6 +243,7 @@ const Hero = () => {
 
   return (
     <>
+      <PageReady />
       <div ref={loaderRef} className='PageTransition fixed inset-0 w-full h-svh z-1000 pointer-events-none overflow-hidden'>
         {/* Logo first: a gradient wipe reveals it from left to right before the line */}
         <div className="absolute inset-0 flex items-center justify-center z-20 motion-reduce:hidden">
@@ -239,13 +252,13 @@ const Hero = () => {
             className="w-60 md:w-80"
             style={WIPE_MASK}
           >
-            <Image src="/logo.svg" alt="WalkWater Talent Advisors" width={237} height={44} className="w-full h-auto" priority />
+            <Image src="/logo.webp" alt="WalkWater Talent Advisors" width={237} height={44} className="w-full h-auto" priority />
           </div>
         </div>
         <div ref={lineRef} className="container absolute inset-0 h-full flex items-center justify-center z-20 motion-safe:invisible">
           <p
             style={WIPE_MASK}
-            className="max-w-200 text-center text-balance  font-bold text-[#00689F] text-[2.25rem] md:text-[2.75rem] leading-tight motion-reduce:mask-none!"
+            className="max-w-200 text-center text-balance  font-bold text-blue text-[2.25rem] md:text-[2.75rem] leading-tight motion-reduce:mask-none!"
           >
             {LOADER_LINE}
           </p>
@@ -265,17 +278,17 @@ const Hero = () => {
           <button
             type="button"
             onClick={() => enter(true)}
-            className="group border w-fit p-2 pl-4 rounded-full text-sm flex items-center gap-x-2 transition-all duration-300 bg-[#00689F] text-[#ffffff] border-[#00689F] hover:bg-[#ffffff] hover:text-[#00689F]"
+            className="group border w-fit p-2 pl-4 rounded-full text-sm flex items-center gap-x-2 transition-all duration-300 bg-blue text-[#ffffff] border-blue hover:bg-[#ffffff] hover:text-blue"
           >
             <span className="font-medium">Enter with Sound</span>
-            <span className="p-1 center rounded-full transition-all duration-300 bg-[#ffffff] text-[#00689F] group-hover:bg-[#00689F] group-hover:text-[#ffffff]">
+            <span className="p-1 center rounded-full transition-all duration-300 bg-[#ffffff] text-blue group-hover:bg-blue group-hover:text-[#ffffff]">
               <RiVolumeUpLine size={14} />
             </span>
           </button>
           <button
             type="button"
             onClick={() => enter(false)}
-            className="text-sm font-medium text-[#00689F] underline-offset-4 hover:underline"
+            className="text-sm font-medium text-blue underline-offset-4 hover:underline"
           >
             Enter without Sound
           </button>
@@ -289,8 +302,10 @@ const Hero = () => {
         onClick={handleHeroClick}
         className={`relative w-full h-screen overflow-hidden ${introDone ? "pointer-fine:cursor-none" : ""}`}
       >
-        {/* On a hard load the video only preloads; the sound choice starts it */}
-        <AutoplayVideo ref={videoRef} autoStart={hasNavigated} preload="auto" poster="/images/homepage/hero_poster.webp" className='absolute inset-0  cover will-change-transform'>
+        <h1 className="sr-only">WalkWater Talent Advisors – {LOADER_LINE}</h1>
+
+        {/* On a hard load the video only preloads, once the page itself has loaded; the sound choice starts it */}
+        <AutoplayVideo ref={videoRef} autoStart={hasNavigated} preload={preload} poster="/images/homepage/hero_poster.webp" className='absolute inset-0  cover will-change-transform'>
           <source src="/videos/hero_vid.mp4?v=2" type="video/mp4" />
         </AutoplayVideo>
 
@@ -298,7 +313,7 @@ const Hero = () => {
         <div
           ref={followerRef}
           aria-hidden="true"
-          className="pointer-coarse:hidden invisible absolute top-0 left-0 z-30 pointer-events-none flex items-center gap-x-2 rounded-full bg-white/30 backdrop-blur-md text-[#00689F] text-sm font-medium whitespace-nowrap p-2 shadow-lg"
+          className="pointer-coarse:hidden invisible absolute top-0 left-0 z-30 pointer-events-none flex items-center gap-x-2 rounded-full bg-white/30 backdrop-blur-md text-blue text-sm font-medium whitespace-nowrap p-2 shadow-lg"
         >
           <span className="p-1.5 center rounded-full text-[#ffffff]">
             {isMuted ? <RiVolumeMuteLine size={16} /> : <RiVolumeUpLine size={16} />}
@@ -311,7 +326,7 @@ const Hero = () => {
           onClick={toggleSound}
           aria-label={isMuted ? "Turn sound on" : "Turn sound off"}
           aria-pressed={!isMuted}
-          className={`pointer-fine:not-focus-visible:sr-only absolute bottom-8 right-4 md:right-8 z-20 size-11 rounded-full border border-white/60 center text-white transition-opacity duration-300 ${introDone ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+          className={`pointer-fine:not-focus-visible:sr-only absolute bottom-8 right-4 md:right-8 z-20 size-11 rounded-full border border-white/60 center text-white transition-[opacity,background-color,border-color] duration-300 hover:bg-green hover:border-green ${introDone ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         >
           {isMuted ? <RiVolumeMuteLine size={20} /> : <RiVolumeUpLine size={20} />}
         </button>
@@ -321,7 +336,7 @@ const Hero = () => {
           data-hero-cue
           aria-label="Scroll to content"
           onClick={scrollToContent}
-          className={`absolute bottom-8 left-1/2 -translate-x-1/2 z-20 cursor-pointer size-11 rounded-full border border-white/60 center text-white transition-opacity duration-300 ${showCue ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+          className={`absolute bottom-8 left-1/2 -translate-x-1/2 z-20 cursor-pointer size-11 rounded-full border border-white/60 center text-white transition-[opacity,background-color,border-color] duration-300 hover:bg-green hover:border-green ${showCue ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-6 animate-nudge motion-reduce:animate-none" aria-hidden="true">
             <path d="m6 9 6 6 6-6" />

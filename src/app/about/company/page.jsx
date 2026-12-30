@@ -12,6 +12,7 @@ const CompanyPage = () => (
       title="Our Company"
       desc="Providing specialized, high-quality, and research-driven executive search and talent advisory services for the global market."
       img="/images/about/company/hero.jpg"
+      alt="Moon rising over calm water at night"
     />
     <Intro />
     <SearchProcess />
@@ -23,6 +24,4 @@ const CompanyPage = () => (
 
 export default CompanyPage;
 
-export async function generateMetadata() {
-  return createPageMetadata("/about/company");
-}
+export const metadata = createPageMetadata("/about/company");
