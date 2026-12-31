@@ -91,8 +91,8 @@ const CareersPage = () => (
       title="Shape the Future of Leadership"
       desc="Join an elite team of talent advisors dedicated to the world’s most visionary organizations. We bridge the gap between human potential and corporate ambition."
       descClassName="max-w-[54rem]"
-      img="/images/banners/careers.webp"
-      alt="Blue sea water with white foam seen from above"
+      img="/images/banners/careers-water-surface.webp"
+      alt="Clear water surface with rising air bubbles"
     />
 
     <section className="py-section bg-[#ffffff]">
@@ -109,7 +109,7 @@ const CareersPage = () => (
 
         <div className="relative isolate overflow-hidden rounded-3xl bg-navy text-[#ffffff] text-center center flex-col min-h-[19rem] px-5 py-12">
           <div className="absolute inset-0 -z-20">
-            <SkeletonImage data-img-effect src="/images/banners/write-to-us.webp" alt="Recruiter in a suit holding a pen over a document" fill sizes="94vw" className="object-cover object-[50%_30%]" />
+            <SkeletonImage data-img-effect src="/images/banners/write-to-us-pen.webp" alt="Man in a suit writing in the air with a pen" fill sizes="94vw" className="object-cover" />
           </div>
           <div className="absolute inset-0 -z-10 bg-navy/60" />
           <h2 className="page-title">Write to us at WalkWater</h2>

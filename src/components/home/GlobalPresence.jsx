@@ -10,7 +10,7 @@ const locations = [
     phone: ["+91 99720 94034", "+91 98450 93409"],
     address: "3rd Floor, Central Quay, 35/1, Yellappa Chetty Layout, Ulsoor Road.\nBangalore – 560 042.",
     map: "https://www.google.com/maps?ll=12.975527,77.616141&z=13&t=m&hl=en&gl=IN&mapclient=embed&cid=8917403594044300598",
-    img: "/images/homepage/global_presence/bangalore.png"
+    img: "/images/homepage/global_presence/bangalore-office.webp"
   },
   {
     id: 2,
@@ -18,7 +18,7 @@ const locations = [
     phone: ["+91 88006 55008"],
     address: "Suite #515, Whizdom Club by MQDC, 5th Floor, Tapasya One, Golf Course Road, Sector 53,\nGurgaon – 122022.",
     map: "https://www.google.com/maps?ll=28.436792,77.103118&z=13&t=m&hl=en&gl=IN&mapclient=embed&cid=5043732642565981673",
-    img: "/images/homepage/global_presence/gurgaon.png"
+    img: "/images/homepage/global_presence/gurgaon-office.webp"
   },
   {
     id: 3,
@@ -26,7 +26,7 @@ const locations = [
     phone: ["+91 98676 63268"],
     address: "Regus, Unit No. B-501, 5th Floor, Wing ‘B’, Supreme Business Park, Supreme City, Powai.\nMumbai – 400 076.",
     map: "https://www.google.com/maps?ll=19.111139,72.908617&z=13&t=m&hl=en&gl=IN&mapclient=embed&cid=2540358889807036414",
-    img: "/images/homepage/global_presence/mumbai.png"
+    img: "/images/homepage/global_presence/mumbai-office.webp"
   },
   {
     id: 4,
@@ -34,7 +34,7 @@ const locations = [
     phone: ["+91 98192 86785"],
     address: "Regus Magarpatta, Level-6, Pentagon Tower P-2, Magarpatta City, Hadapsar\nPune – 411 013.",
     map: "https://www.google.com/maps?ll=18.511749,73.925632&z=14&t=m&hl=en&gl=IN&mapclient=embed&cid=6447511236994343969",
-    img: "/images/homepage/global_presence/pune.png"
+    img: "/images/homepage/global_presence/pune-office.webp"
   },
   {
     id: 5,
@@ -42,7 +42,7 @@ const locations = [
     phone: ["+91 98452 12997"],
     address: "Pacific Workplaces, 10080 N Wolfe Rd STE SW3200, Cupertino, CA 95014-2594.",
     map: "https://www.google.com/maps/place/Pacific+Workplaces+-+Office+Space+Cupertino/@37.325611,-122.015468,2770m/data=!3m1!1e3!4m6!3m5!1s0x808fb5a6aa1ebae9:0xe9eb6f074bf1d1d1!8m2!3d37.3239277!4d-122.0130262!16s%2Fg%2F1tj73v8f?hl=en&entry=ttu&g_ep=EgoyMDI2MDgyNC4wIKXMDSoASAFQAw%3D%3D",
-    img: "/images/homepage/global_presence/usa.png"
+    img: "/images/homepage/global_presence/usa-office.webp"
   },
 ];
 
@@ -71,7 +71,7 @@ const GlobalPresence = () => {
                   src={loc.img}
                   fill
                   sizes="128px"
-                  alt={loc.city}
+                  alt={`WalkWater office building in ${loc.city === "USA" ? "Cupertino, USA" : loc.city}`}
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>

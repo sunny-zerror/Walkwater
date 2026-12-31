@@ -1,11 +1,11 @@
 // Text of the pages under /expertise. One entry per page, keyed by its address.
 // Block types: heading, text (paragraphs), lead (blue line), quote, list, cards (photo cards), case studies, tiles.
-import { RiCapsuleLine, RiCpuLine, RiSettings4Line, RiShoppingCartLine, RiStockLine } from "@remixicon/react";
+import { ConsumerIcon, DigitalIcon, EnergyIcon, FinanceIcon, MedicineIcon } from "@/components/icons/LineIcons";
 
 export const expertisePages = {
   "ceo-board-search": {
     title: "CEO & Board Search",
-    imgAlt: "Water splashing up into the shape of a crown",
+    imgAlt: "Water drop rising from a ripple",
     blocks: [
       {
         heading: "CEO Practice",
@@ -58,7 +58,7 @@ export const expertisePages = {
 
   "talent-core": {
     title: "Talent Core",
-    imgAlt: "Clear glass sphere holding a water line, on a pale blue background",
+    imgAlt: "Clear water droplets floating on a deep blue background",
     blocks: [
       {
         text: [
@@ -74,18 +74,18 @@ export const expertisePages = {
     tiles: {
       heading: "Industry Practices",
       items: [
-        { title: "Industrial, Energy & Process", Icon: RiSettings4Line, href: "/industry/industrial-energy-process" },
-        { title: "Technology & Digital", Icon: RiCpuLine, href: "/industry/technology-digital" },
-        { title: "Consumer, Retail, Media & Services", Icon: RiShoppingCartLine, href: "/industry/consumer-retail-media" },
-        { title: "Pharma, Healthcare & Lifesciences", Icon: RiCapsuleLine, href: "/industry/pharma-healthcare" },
-        { title: "Banking, Financial Services & Consulting", Icon: RiStockLine, href: "/industry/banking-financial-services" },
+        { title: "Industrial, Energy & Process", Icon: EnergyIcon, href: "/industry/industrial-energy-process" },
+        { title: "Technology & Digital", Icon: DigitalIcon, href: "/industry/technology-digital" },
+        { title: "Consumer, Retail, Media & Services", Icon: ConsumerIcon, href: "/industry/consumer-retail-media" },
+        { title: "Pharma, Healthcare & Lifesciences", Icon: MedicineIcon, href: "/industry/pharma-healthcare" },
+        { title: "Banking, Financial Services & Consulting", Icon: FinanceIcon, href: "/industry/banking-financial-services" },
       ],
     },
   },
 
   "talent-advisory": {
     title: "Talent Advisory",
-    imgAlt: "Water droplet above ripples spreading across a blue surface",
+    imgAlt: "Water drop falling into spreading ripples",
     blocks: [
       {
         text: [
@@ -96,10 +96,10 @@ export const expertisePages = {
         ],
         lead: "We have successfully delivered Advisory Interventions in the following areas:",
         cards: [
-          { title: "Compensation & Benefits Survey", img: "/images/expertise/compensation-benefits-survey.webp" },
-          { title: "Competitive Intelligence", img: "/images/expertise/competitive-intelligence.webp" },
-          { title: "Recruitment Process Diagnostic", img: "/images/expertise/recruitment-process-diagnostic.webp" },
-          { title: "Market Environment Survey", img: "/images/expertise/market-environment-survey.webp" },
+          { title: "Compensation & Benefits Survey", img: "/images/expertise/compensation-report.webp" },
+          { title: "Competitive Intelligence", img: "/images/expertise/competitive-cube.webp" },
+          { title: "Recruitment Process Diagnostic", img: "/images/expertise/recruitment-meeting.webp" },
+          { title: "Market Environment Survey", img: "/images/expertise/market-charts.webp" },
         ],
       },
     ],

@@ -59,7 +59,7 @@ export const siteRoutes = [
     label: "CSR & Impact",
     title: "Corporate Social Responsibility",
     description: "How the WalkWater team gives back: work with Samarthanam, EnAble India and SayTrees, school projects, orphanage visits and philanthropy.",
-    img: "/images/banners/csr-impact.webp",
+    img: "/images/banners/csr-water-drop.webp",
     priority: 0.6,
   },
   {
@@ -67,7 +67,7 @@ export const siteRoutes = [
     label: "Events & Media",
     title: "Leadership Events",
     description: "Breakfast sessions and leadership events hosted by WalkWater for founders, CEOs, HR leaders and investors.",
-    img: "/images/banners/events-media.webp",
+    img: "/images/banners/events-silhouettes.webp",
     priority: 0.6,
   },
   {
@@ -75,7 +75,7 @@ export const siteRoutes = [
     label: "Careers",
     title: "Careers and Life at WalkWater",
     description: "Join WalkWater’s executive search and talent advisory team. See how we work, our culture and life at our offices across India.",
-    img: "/images/banners/careers.webp",
+    img: "/images/banners/careers-water-surface.webp",
     priority: 0.7,
   },
   {
@@ -83,7 +83,7 @@ export const siteRoutes = [
     label: "CEO and Board Search",
     title: "CEO and Board Search",
     description: "Founder-led CEO and board search across industries: a focused, structured and result-driven process for finding leaders who fit.",
-    img: "/images/banners/ceo-board-search.webp",
+    img: "/images/banners/ceo-board-splash.webp",
     priority: 0.9,
   },
   {
@@ -91,7 +91,7 @@ export const siteRoutes = [
     label: "Talent Core",
     title: "Talent Core: Retained Executive Search",
     description: "Talent Core is WalkWater’s specialized executive search for core leadership talent, run by five industry practices.",
-    img: "/images/banners/talent-core.webp",
+    img: "/images/banners/talent-core-droplets.webp",
     priority: 0.9,
   },
   {
@@ -99,7 +99,7 @@ export const siteRoutes = [
     label: "Talent Advisory",
     title: "Talent Advisory",
     description: "Compensation surveys, competitive intelligence, recruitment diagnostics and market studies that support key talent decisions.",
-    img: "/images/banners/talent-advisory.webp",
+    img: "/images/banners/talent-advisory-ripple.webp",
     priority: 0.9,
   },
   {
@@ -139,7 +139,7 @@ export const siteRoutes = [
     label: "Technology & Digital",
     title: "Technology & Digital Executive Search",
     description: "Executive search for software companies, start-ups, IT services and AI businesses, with leaders placed in India, the US and Europe.",
-    img: "/images/banners/technology-digital.webp",
+    img: "/images/banners/technology-globe.webp",
     priority: 0.9,
   },
   {
@@ -147,15 +147,15 @@ export const siteRoutes = [
     label: "Consumer, Retail, Media & Services",
     title: "Consumer, Retail, Media & Services Executive Search",
     description: "Executive search for FMCG, consumer durables, retail, apparel, media and services brands across India and global markets.",
-    img: "/images/banners/consumer-retail-media.webp",
+    img: "/images/banners/consumer-cart.webp",
     priority: 0.9,
   },
   {
     path: "/industry/pharma-healthcare",
     label: "Pharma, Healthcare & Lifesciences",
     title: "Pharma, Healthcare & Lifesciences Executive Search",
-    description: "Executive search for pharma, biotech, genomics, life sciences and healthcare organizations, from R&D heads to commercial leaders.",
-    img: "/images/banners/pharma-healthcare.webp",
+    description: "Executive search for pharma, biotech, genomics, lifesciences and healthcare organizations, from R&D heads to commercial leaders.",
+    img: "/images/banners/pharma-tablets.webp",
     priority: 0.9,
   },
   {
@@ -163,7 +163,7 @@ export const siteRoutes = [
     label: "Banking, Financial Services & Consulting",
     title: "Banking, Financial Services & Consulting Executive Search",
     description: "Executive search for banks, insurers, NBFCs, asset managers, fintechs and consulting firms in India.",
-    img: "/images/banners/banking-financial-services.webp",
+    img: "/images/banners/banking-globe.webp",
     priority: 0.9,
   },
   {
@@ -171,7 +171,7 @@ export const siteRoutes = [
     label: "Insights",
     title: "Insights on Leadership and Talent",
     description: "Thought leadership, blogs, talent reports and news on leadership hiring from the WalkWater team.",
-    img: "/images/banners/insights.webp",
+    img: "/images/banners/insights-dark-wave.webp",
     priority: 0.8,
   },
   {
@@ -179,7 +179,7 @@ export const siteRoutes = [
     label: "Contact",
     title: "Contact Us",
     description: "Get in touch with WalkWater Talent Advisors as a client, a candidate or a future colleague.",
-    img: "/images/banners/contact.webp",
+    img: "/images/banners/contact-underwater.webp",
     priority: 0.7,
   },
   {

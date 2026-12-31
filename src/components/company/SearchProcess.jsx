@@ -5,8 +5,8 @@ import WaveBackground from "@/components/common/WaveBackground";
 const steps = [
   {
     title: "Deep Engagement",
-    img: "/images/about/company/process/deep_engagement.jpg",
-    alt: "Consultant and client talking across a table with a laptop",
+    img: "/images/about/company/process/deep-engagement-meeting.webp",
+    alt: "Two men in suits talking over coffee with a laptop",
     points: [
       "Involvement at early stage",
       "Engage deeply with company leadership and key stakeholders",
@@ -16,8 +16,8 @@ const steps = [
   },
   {
     title: "Advisory",
-    img: "/images/about/company/process/advisory.jpg",
-    alt: "Chess pieces around a fallen king on a board",
+    img: "/images/about/company/process/advisory-chess.webp",
+    alt: "Chess pieces on a board during a game",
     points: [
       "Advise leadership on market landscape",
       "Map relevant targets and communicate market knowledge",
@@ -27,8 +27,8 @@ const steps = [
   },
   {
     title: "Execute",
-    img: "/images/about/company/process/execute.jpg",
-    alt: "Hand signing a printed document with a pen",
+    img: "/images/about/company/process/execute-document.webp",
+    alt: "Hand with a pen over a printed plan on a clipboard",
     points: [
       "Develop important documents – Position specification documents",
       "Competency matrix, Opportunity Documents, Interview Architect",
@@ -38,7 +38,7 @@ const steps = [
   },
   {
     title: "Closure",
-    img: "/images/about/company/process/closure.jpg",
+    img: "/images/about/company/process/closure-handshake.webp",
     alt: "Two people in suits shaking hands",
     points: [
       "Advise Top Leadership on interviewing, assessment and communication",

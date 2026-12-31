@@ -10,16 +10,14 @@ import Image from 'next/image';
 
 const LOADER_LINE = "India's Fastest-Growing Leadership Search and Talent Advisory Firm"
 
-// Soft-edged left-to-right wipe: GSAP moves --wipe-in to reveal and --wipe-out to hide
-const WIPE_GRADIENT = "linear-gradient(90deg, transparent calc(var(--wipe-out) - 30%), #000 var(--wipe-out), #000 calc(var(--wipe-in) - 30%), transparent var(--wipe-in))"
-const WIPE_MASK = { "--wipe-in": "0%", "--wipe-out": "0%", maskImage: WIPE_GRADIENT }
+// Soft-edged left-to-right wipe: GSAP moves --wipe from 0% (hidden) to 130% (fully shown)
+const WIPE_MASK = { "--wipe": "0%", maskImage: "linear-gradient(90deg, #000 calc(var(--wipe) - 30%), transparent var(--wipe))" }
 
 const Hero = () => {
   const sectionRef = useRef(null)
   const videoRef = useRef(null)
   const loaderRef = useRef(null)
-  const lineRef = useRef(null)
-  const logoRef = useRef(null)
+  const introRef = useRef(null)
   const curtainRef = useRef(null)
   const choiceRef = useRef(null)
   const followerRef = useRef(null)
@@ -150,19 +148,14 @@ const Hero = () => {
       const mm = gsap.matchMedia()
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const line = lineRef.current.querySelector("p")
         const tl = gsap.timeline({ delay: Math.max(0, 0.2 - elapsed) })
-        // The logo is revealed by a soft gradient edge moving left to right, then wiped away the same way
-        tl.to(logoRef.current, { "--wipe-in": "130%", duration: 1, ease: "power2.inOut" })
-        tl.to(logoRef.current, { "--wipe-out": "130%", duration: 0.85, ease: "power2.inOut" }, "+=0.2")
-        // Then the line is revealed by the same gradient wipe
-        tl.set(lineRef.current, { autoAlpha: 1 })
-        tl.to(line, { "--wipe-in": "130%", duration: 1, ease: "power2.inOut" }, "+=0.07")
-        // Once the line has filled, the sound choice fades in and the loader waits for a click
+        // The logo and the line under it are revealed together by a soft gradient edge moving left to right
+        tl.to(introRef.current.children, { "--wipe": "130%", duration: 1.2, ease: "power2.inOut" })
+        // Once both are in, the sound choice fades in and the loader waits for a click
         tl.fromTo(choiceRef.current, { autoAlpha: 0, y: "1rem" }, { autoAlpha: 1, y: 0, duration: 0.42, ease: "power3.out" }, "+=0.14")
       })
 
-      // Reduced motion: the line and the choice show straight away
+      // Reduced motion: everything shows straight away
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(choiceRef.current, { autoAlpha: 1 })
       })
@@ -212,7 +205,7 @@ const Hero = () => {
     }
 
     const tl = gsap.timeline({ onComplete: done })
-    tl.to([choiceRef.current, lineRef.current], { opacity: 0, duration: 0.5, ease: "power2.in" })
+    tl.to([choiceRef.current, introRef.current], { opacity: 0, duration: 0.5, ease: "power2.in" })
     tl.to(curtainRef.current, { y: "-250lvh", duration: 0.5, ease: "power2.in" })
   })
 
@@ -232,20 +225,17 @@ const Hero = () => {
     <>
       <PageReady />
       <div ref={loaderRef} className='PageTransition fixed inset-0 w-full h-svh z-1000 overflow-hidden'>
-        {/* Logo first: a gradient wipe reveals it from left to right before the line */}
-        <div className="absolute inset-0 flex items-center justify-center z-20 motion-reduce:hidden">
-          <div
-            ref={logoRef}
-            className="w-60 md:w-80"
-            style={WIPE_MASK}
-          >
+        {/* Logo above the line, revealed together; on very short screens they sit higher, clear of the buttons */}
+        <div
+          ref={introRef}
+          className="container absolute inset-0 h-full z-20 flex flex-col items-center justify-center gap-y-7 md:gap-y-9 [@media(max-height:30rem)]:gap-y-4 [@media(max-height:30rem)]:pb-28"
+        >
+          <div className="w-60 md:w-80 motion-reduce:mask-none!" style={WIPE_MASK}>
             <Image src="/logo.webp" alt="WalkWater Talent Advisors" width={237} height={44} className="w-full h-auto" priority />
           </div>
-        </div>
-        <div ref={lineRef} className="container absolute inset-0 h-full flex items-center justify-center z-20 motion-safe:invisible">
           <p
             style={WIPE_MASK}
-            className="max-w-200 text-center text-balance  font-bold text-blue text-[2.25rem] md:text-[2.75rem] leading-tight motion-reduce:mask-none!"
+            className="max-w-200 text-center text-balance font-bold text-blue text-[2.25rem] md:text-[2.75rem] leading-tight motion-reduce:mask-none!"
           >
             {LOADER_LINE}
           </p>
@@ -261,7 +251,7 @@ const Hero = () => {
         </div>
 
         {/* Sound choice: the loader only leaves, and the video only starts, after one is picked */}
-        <div ref={choiceRef} className="invisible opacity-0 absolute bottom-12 md:bottom-16 inset-x-0 z-30 flex flex-col items-center gap-y-3 pointer-events-auto">
+        <div ref={choiceRef} className="invisible opacity-0 absolute bottom-12 md:bottom-16 [@media(max-height:30rem)]:bottom-5 inset-x-0 z-30 flex flex-col items-center gap-y-3 pointer-events-auto">
           <button
             type="button"
             onClick={() => enter(true)}

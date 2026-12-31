@@ -11,8 +11,9 @@
    "CEO Hiring",
    "Executive Search"
   ],
-  "img": "/images/case-studies/ceo-india-indo-us-jv-company-a-market-leader-in-the-building-materials-industry.webp",
-  "imgAlt": "Construction workers laying steel bars on a building site",
+  "img": "/images/case-studies/spacecraft-engine.webp",
+  "imgAlt": "Spacecraft engine on display in a large hall",
+  "imgFocus": "30% 50%",
   "facts": [
    {
     "label": "Client",
@@ -72,8 +73,9 @@
    "CEO Hiring",
    "Manufacturing"
   ],
-  "img": "/images/case-studies/aircraft-engine-fan-blades.webp",
-  "imgAlt": "Close-up of the fan blades of an aircraft engine",
+  "img": "/images/case-studies/stone-office-building.webp",
+  "imgAlt": "Corner of a stone office building against a blue sky",
+  "imgFocus": "75% 30%",
   "facts": [
    {
     "label": "Client",
@@ -135,8 +137,9 @@
    "President",
    "India Leadership"
   ],
-  "img": "/images/case-studies/president-and-managing-director-india-us-based-conglomerate-among-the-worlds.webp",
-  "imgAlt": "Skyscrapers seen from the street, rising into the clouds",
+  "img": "/images/case-studies/glass-towers.webp",
+  "imgAlt": "Glass office towers seen from the street below",
+  "imgFocus": "45% 50%",
   "facts": [
    {
     "label": "Client",
@@ -578,9 +581,10 @@
    "Retail",
    "Advisory"
   ],
-  "img": "/images/case-studies/competition-benchmarking-study-worlds-leading-quick-service-restaurant.webp",
-  "imgAlt": "Burger with a side of fries on a wooden board",
-  "imgFocus": "100% 50%",
+  "img": "/images/case-studies/quick-service-counter.webp",
+  "imgAlt": "Customers ordering at a quick service restaurant counter",
+  "imgFocus": "66% 72%",
+  "imgCard": "/images/case-studies/quick-service-counter-card.webp",
   "facts": [],
   "sections": [
    {
@@ -632,8 +636,9 @@
    "Industrial",
    "Advisory"
   ],
-  "img": "/images/case-studies/critical-resource-succession-planning-a-leading-us-based-industrial.webp",
-  "imgAlt": "Passenger aircraft in flight seen from the front",
+  "img": "/images/case-studies/aircraft-hangar.webp",
+  "imgAlt": "Engineer working under an aircraft in a hangar",
+  "imgFocus": "50% 70%",
   "facts": [],
   "sections": [
    {
@@ -690,8 +695,9 @@
    "Mapping",
    "Advisory"
   ],
-  "img": "/images/case-studies/talent-landscape-study-leading-cold-chain-logistics-service-provider.webp",
-  "imgAlt": "Refrigerated trailer truck parked at dusk",
+  "img": "/images/case-studies/delivery-van.webp",
+  "imgAlt": "Delivery worker loading boxes into a van",
+  "imgFocus": "50% 50%",
   "facts": [],
   "sections": [
    {

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
     title: `${label} Insights`,
     description: `Articles, talent reports and news filed under ${label} from the WalkWater Talent Advisors team.`,
     path: `/insights/category/${category}`,
-    image: "/images/banners/insights.webp",
+    image: "/images/banners/insights-dark-wave.webp",
   });
 }
 
@@ -26,7 +26,7 @@ const CategoryPage = async ({ params }) => {
 
   return (
     <>
-      <PageHero title={labelOf(category)} img="/images/banners/insights.webp" alt="Dark sea waves under a pale evening sky" />
+      <PageHero title={labelOf(category)} img="/images/banners/insights-dark-wave.webp" alt="Dark sea wave with light on its crest" />
       <div className="py-section bg-[#ffffff]">
         <div className="container h-fit! space-y-stack">
           <CategoryChips active={category} className="justify-center" />

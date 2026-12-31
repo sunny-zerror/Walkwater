@@ -55,7 +55,7 @@ const PracticePage = ({ page, img }) => {
 
   return (
     <>
-      <PageHero title={page.title} img={img} alt={page.imgAlt} />
+      <PageHero title={page.title} img={img} alt={page.imgAlt} focus={page.imgFocus} />
 
       <section className="py-section bg-[#ffffff]">
         <div className="container h-fit! space-y-section">

@@ -11,7 +11,7 @@ export const PhotoTile = ({ title, img }) => (
       <SkeletonImage data-img-effect src={img} alt={title} fill sizes="(min-width: 768px) 30vw, 92vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
     </div>
     <div className={shade} />
-    <h3 className="text-[1.25rem]! text-[#ffffff] max-w-[12rem]">{title}</h3>
+    <h3 className="text-[1.25rem]! text-[#ffffff] text-wrap! max-w-[13rem]">{title}</h3>
   </li>
 );
 
@@ -24,7 +24,7 @@ const CaseStudyCard = ({ study }) => (
     className="group relative isolate flex flex-col justify-between overflow-hidden rounded-2xl aspect-408/460 p-5 md:p-7 bg-navy text-[#ffffff] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-green"
   >
     <span className="absolute inset-0 -z-20">
-      <SkeletonImage data-img-effect src={study.img} alt="" fill sizes="(min-width: 768px) 31vw, 84vw" className="object-cover" style={{ objectPosition: study.imgFocus }} />
+      <SkeletonImage data-img-effect src={study.imgCard || study.img} alt="" fill sizes="(min-width: 768px) 31vw, 84vw" className="object-cover" style={{ objectPosition: study.imgCard ? undefined : study.imgFocus }} />
     </span>
     <span className={shade} />
 

@@ -6,16 +6,16 @@ const services = [
   {
     title: "CEO and Board Searches",
     desc: "The rise of newer sectors and areas which never existed a few years ago, has made the nature of CEO’s role much more unpredictable.",
-    img: "/images/homepage/value/ceo_board.jpg",
-    alt: "Silhouette of an executive in front of window blinds",
+    img: "/images/homepage/value/ceo-board-window.webp",
+    alt: "Executive looking out of an office window over the city",
     href: "/expertise/ceo-board-search",
     cases: "/expertise/ceo-board-search#case-studies",
   },
   {
     title: "Talent Core – Retained executive search for critical leadership roles",
     desc: "Talent Core is WalkWater’s specialized Executive Search offering for Core Leadership Talent of the organization. Every single organization needs the right set of leaders.",
-    img: "/images/homepage/value/talent_core.jpg",
-    alt: "Leader in a suit standing with folded arms",
+    img: "/images/homepage/value/talent-core-meeting.webp",
+    alt: "Leader in a suit explaining a point in a meeting",
     href: "/expertise/talent-core",
     // Talent Core has no case studies of its own; its searches are listed by industry
     cases: "/industry/industrial-energy-process#case-studies",
@@ -23,8 +23,8 @@ const services = [
   {
     title: "Talent Advisory",
     desc: "Organizations at different stages are seeking information about talent trends, market compensation, competition benchmarking and talent related sector specific data.",
-    img: "/images/homepage/value/talent_advisory.jpg",
-    alt: "Advisor writing notes at a wooden desk",
+    img: "/images/homepage/value/talent-advisory-table.webp",
+    alt: "Team going through printed reports at a wooden table",
     href: "/expertise/talent-advisory",
     cases: "/expertise/talent-advisory#case-studies",
   },

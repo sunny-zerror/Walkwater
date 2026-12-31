@@ -3,29 +3,30 @@ import React, { useState } from "react";
 import SkeletonImage from "@/components/common/SkeletonImage";
 import WaveBackground from "@/components/common/WaveBackground";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
-import { RiAddLine, RiBookOpenLine, RiGlobalLine, RiServiceLine, RiSubtractLine } from "@remixicon/react";
+import { RiAddLine, RiSubtractLine } from "@remixicon/react";
+import { CoverageIcon, KnowledgeIcon, PartneringIcon } from "@/components/icons/LineIcons";
 
 const reasons = [
   {
     title: "Intensive Client Partnering",
     desc: "Our intensive client partnering approach involves a deep understanding of client requirements, appreciating their business, context and culture and combining this with actionable insight from the market. Whether a fast evolving start up, a global MNC or an Indian Business House, our consultants are able to quickly adapt to changing needs and deliver quick results.",
-    Icon: RiServiceLine,
-    img: "/images/homepage/why_choose_us/client_partnering.jpg",
-    alt: "Water poured into cupped hands",
+    Icon: PartneringIcon,
+    img: "/images/homepage/why_choose_us/water-handshake.webp",
+    alt: "Handshake where one of the hands is made of water",
   },
   {
     title: "Domain Knowledge",
     desc: "Each industry operates with its own set of technical and business nuances and context. A clear understanding of the domain is critical for finding the right leaders. The WalkWater team consists of industry experts with an in-depth understanding of specific domains, strong network of relationships and a consultative approach to advising clients on changing trends in their sectors. Many of our Practice Leaders started their careers in the industry sectors they now lead, at WalkWater and this is a key differentiator.",
-    Icon: RiBookOpenLine,
-    img: "/images/homepage/why_choose_us/domain_knowledge.jpg",
+    Icon: KnowledgeIcon,
+    img: "/images/homepage/why_choose_us/water-droplet.webp",
     alt: "Water droplet above spreading ripples",
   },
   {
     title: "Global Coverage",
     desc: "Since inception, one of the stated goals of WalkWater has been to provide global coverage to all our clients, which means access to talent worldwide and execute searches globally. WalkWater has successfully closed searches in multiple global locations – South East Asia, Russia, the Middle East, Europe and the United States.",
-    Icon: RiGlobalLine,
-    img: "/images/homepage/why_choose_us/global_coverage.jpg",
-    alt: "Globe of the Earth in soft blue light",
+    Icon: CoverageIcon,
+    img: "/images/homepage/why_choose_us/glass-globe.webp",
+    alt: "Glass globe resting on rippling water",
   },
 ];
 
@@ -87,7 +88,7 @@ const WhyChooseUs = () => {
                       onClick={() => toggle(i)}
                       className="group w-full flex items-center gap-x-4 text-left"
                     >
-                      <item.Icon className="size-8 shrink-0" aria-hidden="true" />
+                      <item.Icon className="size-10 shrink-0" strokeWidth={2.2} aria-hidden="true" />
                       <span className="flex-1">{item.title}</span>
                       <span className={`relative size-10 shrink-0 center rounded-full border transition-colors duration-300 ${isOpen ? "border-green bg-green" : "border-white/20 bg-white/10 group-hover:bg-green group-hover:border-green"}`}>
                         <RiAddLine size={20} aria-hidden="true" className={`absolute transition-all duration-500 ${isOpen ? "opacity-0 rotate-90" : "opacity-100 rotate-0"}`} />

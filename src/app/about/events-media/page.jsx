@@ -45,8 +45,8 @@ const EventsPage = () => (
     <PageHero
       title="Leadership Events"
       desc="Curated dialogues and strategic gatherings for the modern executive. Shaping the future of leadership through 15 years of expert insights."
-      img="/images/banners/events-media.webp"
-      alt="Audience watching a speaker on stage at a leadership event"
+      img="/images/banners/events-silhouettes.webp"
+      alt="Business people talking in groups in front of a large window at sunset"
     />
     <section className="py-section bg-[#ffffff]">
       <div className="container h-fit! space-y-section">

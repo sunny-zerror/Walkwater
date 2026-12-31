@@ -8,8 +8,8 @@ const InsightsPage = () => (
     <PageHero
       title="Latest Insights"
       desc="Gain valuable knowledge from industry experts to navigate challenges, seize opportunities, and build a stronger future."
-      img="/images/banners/insights.webp"
-      alt="Dark sea waves under a pale evening sky"
+      img="/images/banners/insights-dark-wave.webp"
+      alt="Dark sea wave with light on its crest"
     />
     <div className="py-section bg-[#ffffff]">
       <div className="container h-fit! space-y-14 md:space-y-16">

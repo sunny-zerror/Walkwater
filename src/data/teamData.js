@@ -94,7 +94,7 @@ export const leadershipTeam = [
     img: `${team}/prakash-hs.webp`,
     linkedin: "https://www.linkedin.com/in/hsprakash/",
     bio: [
-      "At WalkWater, Prakash has built the Pharma, Healthcare and Life science Practice and has advised several MNCs and large/ emerging Indian Pharma companies on leadership searches and talent advisory engagements across India and US. He has successfully hired for CEOs, Chief Commercial Officers, Vice President Process R&D, Plant Operations Head, Business Heads & Marketing Directors across Pharmaceuticals, Healthcare, AgriSciences and Lifesciences organizations.",
+      "At WalkWater, Prakash has built the Pharma, Healthcare and Lifesciences Practice and has advised several MNCs and large/ emerging Indian Pharma companies on leadership searches and talent advisory engagements across India and US. He has successfully hired for CEOs, Chief Commercial Officers, Vice President Process R&D, Plant Operations Head, Business Heads & Marketing Directors across Pharmaceuticals, Healthcare, AgriSciences and Lifesciences organizations.",
       "He is a Science Graduate from Kuvempu University, Karnataka. Besides work, he loves to run long distances and engage himself in farming activities.",
     ],
   },

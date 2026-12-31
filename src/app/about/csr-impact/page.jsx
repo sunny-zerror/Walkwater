@@ -138,7 +138,7 @@ const CsrPage = () => (
       title="Corporate Social Responsibility"
       desc="Commitment is one of our core values, and this extends to all our stakeholders – our Clients, Candidates, Team and Society. WalkWater believes that we need to be responsible corporate citizens and thereby work on providing wider impact to our society. Besides being ethical and honest across all our business or financial practices, WalkWater has taken initiatives to improve our environment and assist organizations working on helping the community. We continue to make efforts towards building a better society."
       descClassName="max-w-[64rem]"
-      img="/images/banners/csr-impact.webp"
+      img="/images/banners/csr-water-drop.webp"
       alt="Ripples spreading from a single drop of water"
     />
     <section className="py-section bg-[#ffffff]">

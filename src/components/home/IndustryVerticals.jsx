@@ -34,7 +34,7 @@ const data = [
   {
     id: 2,
     title: "Technology & Digital",
-    desc: "Finding exceptional talent to accelerate business transformation.",
+    desc: "Powered by technology, driven by experience.",
     video: "/videos/verticals/technology.mp4",
     poster: "/videos/verticals/posters/technology.jpg",
     links: linksFor("/industry/technology-digital"),
@@ -43,7 +43,7 @@ const data = [
   {
     id: 3,
     title: "Consumer, Retail, Media & Services",
-    desc: "Helping brands find leaders who inspire growth and customer loyalty.",
+    desc: "Connecting brands, markets & consumers.",
     video: "/videos/verticals/retail.mp4",
     poster: "/videos/verticals/posters/retail.jpg",
     links: linksFor("/industry/consumer-retail-media"),
@@ -51,8 +51,8 @@ const data = [
   },
   {
     id: 4,
-    title: "Pharma, Healthcare & Life Sciences",
-    desc: "Helping healthcare businesses build stronger leadership teams.",
+    title: "Pharma, Healthcare & Lifesciences",
+    desc: "Advancing healthcare through innovation and better solutions.",
     video: "/videos/verticals/pharma.mp4",
     poster: "/videos/verticals/posters/pharma.jpg",
     links: linksFor("/industry/pharma-healthcare"),
@@ -61,7 +61,7 @@ const data = [
   {
     id: 5,
     title: "Banking, Financial Services & Consulting",
-    desc: "Connecting financial organizations with leaders who drive growth and innovation.",
+    desc: "Driving financial growth through trusted solutions.",
     video: "/videos/verticals/business.mp4",
     poster: "/videos/verticals/posters/business.jpg",
     links: linksFor("/industry/banking-financial-services", false),

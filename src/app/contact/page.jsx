@@ -34,8 +34,9 @@ const ContactPage = () => (
       title="Get In Touch"
       desc="Connect with WalkWater Talent Advisors to explore tailored leadership solutions and discover how we can support your organization’s growth."
       descClassName="max-w-[50rem]"
-      img="/images/banners/contact.webp"
-      alt="Sunlight shining through blue sea water over a coral reef"
+      img="/images/banners/contact-underwater.webp"
+      alt="Sunlight and air bubbles in deep blue water"
+      focus="100%"
     />
     <section className="py-section bg-[#ffffff]">
       <div className="container h-fit! space-y-9 md:space-y-10">

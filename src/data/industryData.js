@@ -1,11 +1,11 @@
 // Text of the pages under /industry. One entry per page, keyed by its address.
 import {
-  RiBankLine, RiBarChartBoxLine, RiBriefcaseLine, RiBuilding2Line, RiBuilding4Line, RiCapsuleLine, RiCarLine, RiCodeBoxLine,
-  RiCpuLine, RiCustomerService2Line, RiDnaLine, RiFlashlightLine, RiFlaskLine, RiGasStationLine, RiGlobalLine, RiHammerLine,
-  RiHandCoinLine, RiHeartPulseLine, RiLightbulbLine, RiMicroscopeLine, RiMovieLine, RiPieChartLine, RiRestaurantLine, RiRocketLine,
-  RiServerLine, RiSettings4Line, RiShieldCheckLine, RiShoppingCartLine, RiSmartphoneLine, RiStethoscopeLine, RiTestTubeLine,
-  RiToolsLine, RiVipDiamondLine,
-} from "@remixicon/react";
+  AnalyticsIcon, AssetIcon, AutomotiveIcon, BankIcon, BiotechIcon, BuildingMaterialIcon, CartIcon, ChassisIcon,
+  ChemicalIcon, ConsultingIcon, DiagnosticsIcon, DiamondIcon, EngineerIcon, FinanceNetworkIcon, FintechIcon, FoodIcon,
+  GenomicsIcon, GlobalTeamIcon, HardwareIcon, IdeaIcon, InfrastructureIcon, InsuranceIcon, ItServiceIcon,
+  LifeScienceIcon, MediaIcon, MetalsIcon, MicroscopeIcon, OilGasIcon, PharmaIcon, PowerIcon, ResearchIcon,
+  ServiceIcon, SoftwareIcon, SpecialityChemicalIcon, StartupIcon,
+} from "@/components/icons/LineIcons";
 
 export const industryPages = {
   "industrial-energy-process": {
@@ -63,23 +63,24 @@ export const industryPages = {
     tiles: {
       heading: "Sub Sectors of Expertise",
       items: [
-        { title: "Automotive", Icon: RiCarLine },
-        { title: "Auto Component", Icon: RiSettings4Line },
-        { title: "Infrastructure", Icon: RiBuilding2Line },
-        { title: "Engineering & Capital Goods", Icon: RiToolsLine },
-        { title: "Cement & Building Materials", Icon: RiBuilding4Line },
-        { title: "Power and Energy Management", Icon: RiFlashlightLine },
-        { title: "Chemicals", Icon: RiFlaskLine },
-        { title: "Metals, Mineral & Mining", Icon: RiHammerLine },
-        { title: "Oil & Gas", Icon: RiGasStationLine },
-        { title: "Engineering and R&D Centers", Icon: RiMicroscopeLine },
+        { title: "Automotive", Icon: AutomotiveIcon },
+        { title: "Auto Component", Icon: ChassisIcon },
+        { title: "Infrastructure", Icon: InfrastructureIcon },
+        { title: "Engineering & Capital Goods", Icon: EngineerIcon },
+        { title: "Cement & Building Materials", Icon: BuildingMaterialIcon },
+        { title: "Power and Energy Management", Icon: PowerIcon },
+        { title: "Chemicals", Icon: ChemicalIcon },
+        { title: "Metals, Mineral & Mining", Icon: MetalsIcon },
+        { title: "Oil & Gas", Icon: OilGasIcon },
+        { title: "Engineering and R&D Centers", Icon: MicroscopeIcon },
       ],
     },
   },
 
   "technology-digital": {
     title: "Technology & Digital",
-    imgAlt: "Earth at night from space with city lights joined like a network",
+    imgAlt: "Hand touching a glowing digital globe",
+    imgFocus: "26%",
     blocks: [
       {
         text: [
@@ -128,19 +129,20 @@ export const industryPages = {
     tiles: {
       heading: "Sub Sectors of Expertise",
       items: [
-        { title: "Enterprise Software", Icon: RiCodeBoxLine },
-        { title: "Startups", desc: "B2B | B2C | SAAS | Digital", Icon: RiRocketLine },
-        { title: "Analytics & Automation", Icon: RiBarChartBoxLine },
-        { title: "IT Services", Icon: RiServerLine },
-        { title: "IT Hardware", Icon: RiCpuLine },
-        { title: "Outsourcing & Offshoring", Icon: RiGlobalLine },
+        { title: "Enterprise Software", Icon: SoftwareIcon },
+        { title: "Startups", desc: "B2B | B2C | SAAS | Digital", Icon: StartupIcon },
+        { title: "Analytics & Automation", Icon: AnalyticsIcon },
+        { title: "IT Services", Icon: ItServiceIcon },
+        { title: "IT Hardware", Icon: HardwareIcon },
+        { title: "Outsourcing & Offshoring", Icon: GlobalTeamIcon },
       ],
     },
   },
 
   "consumer-retail-media": {
     title: "Consumer, Retail, Media & Services",
-    imgAlt: "Supermarket aisle with fully stocked shelves on both sides",
+    imgAlt: "Shopping cart filled with delivery boxes",
+    imgFocus: "14%",
     blocks: [
       {
         text: [
@@ -175,30 +177,30 @@ export const industryPages = {
     tiles: {
       heading: "Sub Sectors of Expertise",
       items: [
-        { title: "FMCG", desc: "Food & Beverages; Household & Personal Care", Icon: RiRestaurantLine },
-        { title: "Consumer Durables", desc: "Household Durables and Furnishings; Electronics and Office Supplies", Icon: RiLightbulbLine },
-        { title: "Retail", desc: "Speciality and Multiline Retail; Apparel & Luxury Goods; Textile; Footwear; Eyewear; Travel related", Icon: RiShoppingCartLine },
-        { title: "Apparel & Luxury Goods", desc: "Textile, Apparel & Accessories, Footwear, Eyewear, Travel related, Toys and Leisure related", Icon: RiVipDiamondLine },
-        { title: "Services", desc: "Education; Hospitality, QSRs & Travel", Icon: RiCustomerService2Line },
-        { title: "Media & Entertainment", Icon: RiMovieLine },
+        { title: "FMCG", desc: "Food & Beverages; Household & Personal Care", Icon: FoodIcon },
+        { title: "Consumer Durables", desc: "Household Durables and Furnishings; Electronics and Office Supplies", Icon: IdeaIcon },
+        { title: "Retail", desc: "Speciality and Multiline Retail; Apparel & Luxury Goods; Textile; Footwear; Eyewear; Travel related", Icon: CartIcon },
+        { title: "Apparel & Luxury Goods", desc: "Textile, Apparel & Accessories, Footwear, Eyewear, Travel related, Toys and Leisure related", Icon: DiamondIcon },
+        { title: "Services", desc: "Education; Hospitality, QSRs & Travel", Icon: ServiceIcon },
+        { title: "Media & Entertainment", Icon: MediaIcon },
       ],
     },
   },
 
   "pharma-healthcare": {
     title: "Pharma, Healthcare & Lifesciences",
-    imgAlt: "Blister packs of capsules and tablets on a blue surface",
+    imgAlt: "White tablets among splashing blue water",
     blocks: [
       {
         text: [
-          "A new competitive landscape is emerging in Pharma & life sciences sector as demographic shifts, mounting cost pressures, advancing digitization, emerging scientific breakthroughs, and powerful new competitors are reshaping the sector.",
-          "Successful life-science organizations will look very different in the future than they do today. They likely will be smaller; more specialized, automated, digital, and agile in their operations; more sophisticated in their commercial approaches; and more integrated with providers, partners, and consumers.",
-          "The leadership skills needed with Pharma & life sciences organizations to shape and lead these organizations will also be quite different. Progressive CEOs and Chief Human Resources Officers (CHROs) are investing in leadership development, focusing on the skills they will need to remake the business.",
+          "A new competitive landscape is emerging in Pharma & Lifesciences sector as demographic shifts, mounting cost pressures, advancing digitization, emerging scientific breakthroughs, and powerful new competitors are reshaping the sector.",
+          "Successful Lifesciences organizations will look very different in the future than they do today. They likely will be smaller; more specialized, automated, digital, and agile in their operations; more sophisticated in their commercial approaches; and more integrated with providers, partners, and consumers.",
+          "The leadership skills needed with Pharma & Lifesciences organizations to shape and lead these organizations will also be quite different. Progressive CEOs and Chief Human Resources Officers (CHROs) are investing in leadership development, focusing on the skills they will need to remake the business.",
           "Availability of a relatively small talent pool that has specific domain knowledge further increases the complexity. It is becoming incredibly difficult to find and successfully hire qualified talent with the desired skills, experience and personal attributes.",
           "In the healthcare industry, the organizations are being buffeted by constant market shifts. New socioeconomic realities, healthcare reform legislation and accelerating scientific breakthroughs are building up to a radical change. These changes have tremendous implications, not only for industry but also for the current workforce and future talent. Healthcare companies need to design new roles and rethink their talent strategies, including the ways they recruit, train, motivate and retain the best teams.",
           "At WalkWater, our deep domain expertise and global reach, helps us understand the unique requirements of a talent search in this industry. We also have the necessary reach to find the right candidate across geographies. Our approach of intensive client partnering ensures that we are never out of sync with our clients.",
           "We’ve done some extensive work in this industry. For example, in one of our recent assignments, WalkWater ran a global search process and mapped senior Commercial leaders across 120 companies globally from Genomics and Biotech industry. The result was the President of a Genomic company joining our client organisation as a Chief Commercial Officer.",
-          "Within Pharma, Healthcare and Life Sciences sector (PHL), there are several sub-sectors; each of which requires unique skillsets that are not necessarily transferable between sub-sectors.",
+          "Within Pharma, Healthcare and Lifesciences sector (PHL), there are several sub-sectors; each of which requires unique skillsets that are not necessarily transferable between sub-sectors.",
         ],
       },
     ],
@@ -229,20 +231,21 @@ export const industryPages = {
     tiles: {
       heading: "Sub Sectors of Expertise",
       items: [
-        { title: "Pharmaceuticals", Icon: RiCapsuleLine },
-        { title: "Biotech", Icon: RiTestTubeLine },
-        { title: "Life Sciences", Icon: RiHeartPulseLine },
-        { title: "Genomics", Icon: RiDnaLine },
-        { title: "Devices & Diagnostics", Icon: RiStethoscopeLine },
-        { title: "CRO/CRAMS", Icon: RiMicroscopeLine },
-        { title: "Speciality Chemicals", Icon: RiFlaskLine },
+        { title: "Pharmaceuticals", Icon: PharmaIcon },
+        { title: "Biotech", Icon: BiotechIcon },
+        { title: "Lifesciences", Icon: LifeScienceIcon },
+        { title: "Genomics", Icon: GenomicsIcon },
+        { title: "Devices & Diagnostics", Icon: DiagnosticsIcon },
+        { title: "CRO/CRAMS", Icon: ResearchIcon },
+        { title: "Speciality Chemicals", Icon: SpecialityChemicalIcon },
       ],
     },
   },
 
   "banking-financial-services": {
     title: "Banking, Financial Services and Consulting",
-    imgAlt: "Candlestick chart with trend lines on a trading screen",
+    imgAlt: "Globe with financial charts in blue light",
+    imgFocus: "22%",
     blocks: [
       {
         text: [
@@ -271,12 +274,12 @@ export const industryPages = {
     tiles: {
       heading: "Sub Sectors of Expertise",
       items: [
-        { title: "Banks", Icon: RiBankLine },
-        { title: "Insurance – Life and non-life", Icon: RiShieldCheckLine },
-        { title: "NBFCs", Icon: RiHandCoinLine },
-        { title: "Asset Management", Icon: RiPieChartLine },
-        { title: "Consulting", Icon: RiBriefcaseLine },
-        { title: "Fintech", Icon: RiSmartphoneLine },
+        { title: "Banks", Icon: BankIcon },
+        { title: "Insurance – Life and non-life", Icon: InsuranceIcon },
+        { title: "NBFCs", Icon: FinanceNetworkIcon },
+        { title: "Asset Management", Icon: AssetIcon },
+        { title: "Consulting", Icon: ConsultingIcon },
+        { title: "Fintech", Icon: FintechIcon },
       ],
     },
   },

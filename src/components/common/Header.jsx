@@ -69,13 +69,9 @@ const DropdownPanel = ({ navItem }) => (
             data-panel-item
             className="flex gap-4 hover:pl-6 hover:bg-tint border border-transparent rounded-xl hover:border-line transition-[padding,background-color,border-color] duration-300 p-4 group items-start"
           >
-            {item.icon ? (
-              <div className="relative overflow-hidden w-10 h-10 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0">
-                <SkeletonImage src={item.icon} width={20} height={20} alt="" />
-              </div>
-            ) : (
-              <div className="relative overflow-hidden w-10 h-10 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0" />
-            )}
+            <div className="size-11 rounded-xl bg-tint border border-line text-blue center shrink-0">
+              <item.Icon className="size-7" strokeWidth={2.6} aria-hidden="true" />
+            </div>
             <div>
               <p className="text-base font-semibold text-blue group-hover:text-green transition-colors mb-1">
                 {item.label}
@@ -407,11 +403,9 @@ const Header = () => {
                                 href={item.href}
                                 className="flex items-center gap-3 text-slate hover:text-green text-base py-2 transition-colors group"
                               >
-                                {item.icon && (
-                                  <div className="relative overflow-hidden w-9 h-9 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0 transition-colors">
-                                    <SkeletonImage src={item.icon} width={18} height={18} alt="" />
-                                  </div>
-                                )}
+                                <div className="size-10 rounded-xl bg-tint border border-line text-blue center shrink-0">
+                                  <item.Icon className="size-6.5" strokeWidth={2.8} aria-hidden="true" />
+                                </div>
                                 <span className="font-medium">{item.label}</span>
                               </CustomLink>
                             ))}
