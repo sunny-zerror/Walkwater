@@ -13,8 +13,9 @@ const InsightCard = ({ insight, className = "", ...props }) => {
       {...props}
     >
       <div className="relative aspect-296/227 rounded-xl overflow-hidden bg-placeholder">
-        <div data-img-effect className="absolute inset-0">
+        <div className="absolute inset-0">
           <SkeletonImage
+            data-img-effect
             src={insight.img}
             alt={insight.title}
             fill

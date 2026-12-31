@@ -2,6 +2,7 @@ import CardSlider from "@/components/common/CardSlider";
 import CustomLink from "@/components/common/CustomLink";
 import JsonLd from "@/components/common/JsonLd";
 import SkeletonImage from "@/components/common/SkeletonImage";
+import ArticleBody from "@/components/insights/ArticleBody";
 import ArticleLayout, { SideCard } from "@/components/insights/ArticleLayout";
 import CategoryChips from "@/components/insights/CategoryChips";
 import InsightCard from "@/components/insights/InsightCard";
@@ -75,7 +76,7 @@ const InsightPage = async ({ params }) => {
           </>
         }
       >
-        <div className="article" dangerouslySetInnerHTML={{ __html: html }} />
+        <ArticleBody html={html} />
       </ArticleLayout>
     </>
   );

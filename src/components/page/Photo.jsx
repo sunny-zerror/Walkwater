@@ -2,11 +2,11 @@ import React from "react";
 import CardSlider from "@/components/common/CardSlider";
 import SkeletonImage from "@/components/common/SkeletonImage";
 
-// Rounded photo that settles into place on scroll. Give the box its shape with `className` (e.g. aspect-square).
+// Rounded photo that fades in on scroll. Give the box its shape with `className` (e.g. aspect-square).
 const Photo = ({ src, alt, sizes, className = "" }) => (
   <div className={`group relative overflow-hidden rounded-2xl bg-placeholder ${className}`}>
-    <div data-img-effect className="absolute inset-0">
-      <SkeletonImage src={src} alt={alt} fill sizes={sizes} className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+    <div className="absolute inset-0">
+      <SkeletonImage data-img-effect src={src} alt={alt} fill sizes={sizes} className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
     </div>
   </div>
 );

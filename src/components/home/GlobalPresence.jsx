@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import SkeletonImage from "@/components/common/SkeletonImage";
 
 const locations = [
   {
@@ -65,7 +66,8 @@ const GlobalPresence = () => {
             >
               {/* Image */}
               <div className="relative size-24 md:size-[7.5rem] shrink-0 rounded-lg overflow-hidden bg-placeholder">
-                <Image
+                <SkeletonImage
+                  data-img-effect
                   src={loc.img}
                   fill
                   sizes="128px"
@@ -97,8 +99,8 @@ const GlobalPresence = () => {
 
               {/* Map Icon */}
               <div className="absolute top-3 right-3 md:top-4 md:right-4 size-7 rounded-md overflow-hidden center transition-transform duration-300 group-hover:scale-110">
-                <img src="/icons/map_bg.svg" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" alt="" />
-                <img src="/icons/location_target.svg" width={14} height={14} className="relative w-3.5" alt="" />
+                <SkeletonImage src="/icons/map_bg.svg" fill sizes="28px" className="object-cover" />
+                <Image src="/icons/location_target.svg" width={14} height={14} className="relative w-3.5" alt="" />
               </div>
             </a>
           ))}

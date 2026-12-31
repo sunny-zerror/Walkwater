@@ -46,8 +46,9 @@ const WhatWeDo = () => (
             key={item.title}
             className="group relative isolate overflow-hidden rounded-2xl min-h-[30rem] md:min-h-0 md:aspect-2/3 flex flex-col justify-end p-5 md:p-7 text-white bg-navy"
           >
-            <div data-img-effect className="absolute inset-0 -z-20">
+            <div className="absolute inset-0 -z-20">
               <SkeletonImage
+                data-img-effect
                 src={item.img}
                 alt={item.alt}
                 fill

@@ -24,8 +24,8 @@ const BusinessImpact = () => {
               key={item.title}
               className="bg-[#ffffff] rounded-2xl px-4 py-8 md:px-10 md:pt-12 md:pb-14 text-center"
             >
-              <p className="text-4xl md:text-6xl font-bold leading-none text-green">
-                {item.value}+
+              <p data-count-up className="text-4xl md:text-6xl font-bold leading-none text-green">
+                {`${item.value}+`}
               </p>
               <p className="mt-4 md:mt-6 leading-snug text-balance text-slate">{item.title}</p>
             </div>

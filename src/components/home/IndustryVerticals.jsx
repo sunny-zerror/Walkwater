@@ -6,6 +6,7 @@ import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 import Button from '../common/Button'
 import CustomLink from '../common/CustomLink'
 import AutoplayVideo from '../common/AutoplayVideo'
+import SkeletonImage from "../common/SkeletonImage";
 import React, { useRef } from 'react'
 gsap.registerPlugin(ScrollTrigger)
 
@@ -112,7 +113,6 @@ const IndustryVerticals = () => {
     // --card-top is where cards stick: below the fixed header and the heading. --card-h fills the screen from there
     <div
       ref={containerRef}
-      data-video-group
       className='relative w-full mb-[calc(var(--spacing-section)/2)] max-md:pt-section max-md:pb-[calc(var(--spacing-section)/2)] md:grid md:[--u:min(1rem,2.3svh)] md:[--card-top:calc(var(--spacing-header)+6.6*var(--u))] md:[--card-h:calc(100svh-var(--card-top)-2*var(--u))]'
     >
       <div className="container max-md:h-fit! md:h-svh! max-md:mb-stack md:col-start-1 md:row-start-1 md:sticky! md:top-0 md:pt-[calc(var(--spacing-header)+var(--u))] text-center">
@@ -137,7 +137,8 @@ const IndustryVerticals = () => {
                 <Button label="Explore More" ariaLabel={`Explore more: ${item.title}`} href={item.href} theme="green" size="lg" />
               </div>
               <div className="h-full min-h-0 relative overflow-hidden rounded-xl bg-placeholder">
-                <AutoplayVideo lazy poster={item.poster} className="w-full h-full object-cover">
+                <SkeletonImage src={item.poster} fill sizes="45vw" className="object-cover" />
+                <AutoplayVideo lazy className="absolute inset-0 w-full h-full object-cover">
                   <source src={item.video} type="video/mp4" />
                 </AutoplayVideo>
               </div>
@@ -156,7 +157,8 @@ const IndustryVerticals = () => {
             >
               <div className="bg-tint border border-line rounded-2xl w-full h-full flex flex-col overflow-hidden">
                 <div className="w-full aspect-4/3 relative shrink-0 overflow-hidden bg-placeholder">
-                  <AutoplayVideo lazy poster={item.poster} className="w-full h-full object-cover">
+                  <SkeletonImage src={item.poster} fill sizes="80vw" className="object-cover" />
+                  <AutoplayVideo lazy className="absolute inset-0 w-full h-full object-cover">
                     <source src={item.video} type="video/mp4" />
                   </AutoplayVideo>
                 </div>

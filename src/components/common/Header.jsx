@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import SkeletonImage from './SkeletonImage';
 import { useTransitionRouter } from 'next-view-transitions';
 import { RiArrowDownSLine } from '@remixicon/react';
 import CustomLink from './CustomLink';
@@ -19,7 +20,7 @@ const CLOSE_TIME = 420;
 
 // ─── Recent Insights Sidebar ────────────────────────────────────────────────
 const RecentInsightsSidebar = () => (
-  <div data-panel-item className="p-5 w-full md:w-120 shrink-0 bg-tint  rounded-2xl">
+  <div className="p-5 w-full md:w-120 shrink-0 self-start bg-tint  rounded-2xl">
     <h6 className="font-semibold pb-2  border-b border-mist text-blue mb-4">
       Recent Insights
     </h6>
@@ -31,7 +32,7 @@ const RecentInsightsSidebar = () => (
           className="flex gap-4 group border-b pb-4 border-mist last:border-none last:pb-0 group items-stretch"
         >
           <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-placeholder relative ">
-            <Image
+            <SkeletonImage
               src={insight.image}
               alt=""
               fill
@@ -53,9 +54,10 @@ const RecentInsightsSidebar = () => (
 
 // ─── Dropdown Panel ─────────────────────────────────────────────────────────
 
+// Only the links change (and fade) from menu to menu; the recent insights beside them are the same and stay still
 const DropdownPanel = ({ navItem }) => (
   <div className="flex gap-8 ">
-    <div className="flex-1 pt-5 pb-0">
+    <div key={navItem.label} className="flex-1 pt-5 pb-0">
       <h6 data-panel-item className="pb-2 border-b border-mist font-semibold text-blue tracking-wide mb-6">
         {navItem.label}
       </h6>
@@ -68,11 +70,11 @@ const DropdownPanel = ({ navItem }) => (
             className="flex gap-4 hover:pl-6 hover:bg-tint border border-transparent rounded-xl hover:border-line transition-[padding,background-color,border-color] duration-300 p-4 group items-start"
           >
             {item.icon ? (
-              <div className="w-10 h-10 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0">
-                <Image src={item.icon} width={20} height={20} alt="" />
+              <div className="relative overflow-hidden w-10 h-10 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0">
+                <SkeletonImage src={item.icon} width={20} height={20} alt="" />
               </div>
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0" />
+              <div className="relative overflow-hidden w-10 h-10 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0" />
             )}
             <div>
               <p className="text-base font-semibold text-blue group-hover:text-green transition-colors mb-1">
@@ -229,8 +231,8 @@ const Header = () => {
     };
   }, [isSheetOpen]);
 
-  // Dropdown sheet: slides down with an expo ease while its items fade in; closing plays it back
-  // (items out, then the sheet back up). Switching menus while open only fades the new items in.
+  // Dropdown sheet: slides down with an expo ease while its links fade in; closing plays it back
+  // (links out, then the sheet back up). Switching menus while open only fades the new links in.
   useGSAP(() => {
     const sheet = sheetRef.current;
     if (!sheet) return;
@@ -406,8 +408,8 @@ const Header = () => {
                                 className="flex items-center gap-3 text-slate hover:text-green text-base py-2 transition-colors group"
                               >
                                 {item.icon && (
-                                  <div className="w-9 h-9 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0 transition-colors">
-                                    <Image src={item.icon} width={18} height={18} alt="" />
+                                  <div className="relative overflow-hidden w-9 h-9 rounded-xl bg-tint border border-line flex items-center justify-center shrink-0 transition-colors">
+                                    <SkeletonImage src={item.icon} width={18} height={18} alt="" />
                                   </div>
                                 )}
                                 <span className="font-medium">{item.label}</span>
@@ -442,7 +444,7 @@ const Header = () => {
           <div className="h-header" />
           <div className="border-t border-mist">
             <div className="container pt-3 pb-8">
-              {panelNav && panelNav.items && <DropdownPanel key={panelIndex} navItem={panelNav} />}
+              {panelNav && panelNav.items && <DropdownPanel navItem={panelNav} />}
             </div>
           </div>
         </div>

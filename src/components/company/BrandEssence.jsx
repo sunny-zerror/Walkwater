@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/common/SkeletonImage";
 import { RiGlobalLine, RiPaletteLine } from "@remixicon/react";
 import ValueIcon from "./ValueIcon";
 
@@ -29,8 +29,8 @@ const BrandEssence = () => (
         <p className="section-desc mt-4 font-bold! italic text-green">
           The design of our logo captures the essence of WalkWater brand and values
         </p>
-        <div className="mt-8 w-40 md:w-48 mx-auto">
-          <Image src="/images/about/company/logo_mark.webp" alt="WalkWater logo mark" width={600} height={440} sizes="12rem" className="w-full h-auto rounded-xl" />
+        <div className="relative overflow-hidden rounded-xl mt-8 w-40 md:w-48 mx-auto">
+          <SkeletonImage src="/images/about/company/logo_mark.webp" alt="WalkWater logo mark" width={600} height={440} sizes="12rem" className="w-full h-auto rounded-xl" />
         </div>
       </div>
 

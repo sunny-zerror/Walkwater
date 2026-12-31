@@ -62,8 +62,9 @@ const Values = () => (
             tabIndex={0}
             className="group relative isolate overflow-hidden rounded-2xl min-h-[20rem] md:min-h-fit md:aspect-8/7 flex flex-col justify-between gap-8 p-5 md:p-7 bg-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffffff]"
           >
-            <div data-img-effect className="absolute inset-0 -z-20">
+            <div className="absolute inset-0 -z-20">
               <SkeletonImage
+                data-img-effect
                 src={value.img}
                 alt={value.alt}
                 fill

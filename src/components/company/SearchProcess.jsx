@@ -65,8 +65,9 @@ const SearchProcess = () => (
             key={step.title}
             className="group relative isolate overflow-hidden rounded-2xl min-h-[24rem] md:min-h-fit md:aspect-16/9 flex flex-col justify-between gap-8 p-5 md:p-7 bg-navy"
           >
-            <div data-img-effect className="absolute inset-0 -z-20">
+            <div className="absolute inset-0 -z-20">
               <SkeletonImage
+                data-img-effect
                 src={step.img}
                 alt={step.alt}
                 fill

@@ -13,7 +13,7 @@ import { caseStudiesIn } from "@/lib/caseStudies";
 import { getInsight, toCard } from "@/lib/insights";
 
 const SectionHeading = ({ children }) => (
-  <h2 data-heading-effect="words" className="page-title w-fit mx-auto text-center text-blue">{children}</h2>
+  <h2 data-heading-effect className="page-title w-fit mx-auto text-center text-blue">{children}</h2>
 );
 
 const cardsOf = (tab) =>
@@ -32,14 +32,14 @@ const Block = ({ block }) => (
     <TextBlock heading={block.heading} text={block.text} />
     {block.image && (
       <div className="relative max-w-[47rem] mx-auto aspect-842/402 rounded-2xl overflow-hidden bg-placeholder">
-        <div data-img-effect className="absolute inset-0">
-          <SkeletonImage src={block.image.src} alt={block.image.alt} fill sizes="(min-width: 768px) 60vw, 92vw" className="object-cover" />
+        <div className="absolute inset-0">
+          <SkeletonImage data-img-effect src={block.image.src} alt={block.image.alt} fill sizes="(min-width: 768px) 60vw, 92vw" className="object-cover" />
         </div>
       </div>
     )}
     {block.cards && (
       <div className="max-w-[47rem] mx-auto space-y-6">
-        <h2 data-heading-effect="words" className="text-[1.25rem]! text-center text-blue">{block.lead}</h2>
+        <h2 data-heading-effect className="text-[1.25rem]! text-center text-blue">{block.lead}</h2>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-grid">
           {block.cards.map((card) => <PhotoTile key={card.title} {...card} />)}
         </ul>

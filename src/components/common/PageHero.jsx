@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/common/SkeletonImage";
 import PageReady from "./PageReady";
 
 // Photo banner that opens an inner page. The header sits over it.
@@ -8,7 +8,7 @@ const PageHero = ({ title, desc, img, alt = "", descClassName = "max-w-[44rem]" 
   <section className="page-hero relative isolate overflow-hidden bg-navy text-white center">
     <PageReady />
     <div className="absolute inset-0 -z-20">
-      <Image src={img} alt={alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" />
+      <SkeletonImage dark src={img} alt={alt} fill priority fetchPriority="high" sizes="100vw" className="object-cover" />
     </div>
     <div className="absolute inset-0 -z-10 bg-navy/45" />
 

@@ -8,7 +8,7 @@ const TextBlock = ({ heading, text = [], className = "max-w-[47rem]", level = 2,
   return (
     <div className={`mx-auto text-center ${className}`}>
       {heading && (
-        <Heading data-heading-effect="words" className={`page-title w-fit mx-auto text-blue ${text.length ? "mb-4" : ""}`}>{heading}</Heading>
+        <Heading data-heading-effect className={`page-title w-fit mx-auto text-blue ${text.length ? "mb-4" : ""}`}>{heading}</Heading>
       )}
       <div className="space-y-3">
         {text.map((paragraph, i) => (

@@ -60,6 +60,7 @@ const WhyChooseUs = () => {
             {reasons.map((item, i) => (
               <SkeletonImage
                 key={item.title}
+                skeleton={shown === i}
                 src={item.img}
                 alt={item.alt}
                 fill

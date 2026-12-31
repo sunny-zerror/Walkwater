@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import SkeletonImage from "@/components/common/SkeletonImage";
 import RoundButton from "@/components/common/RoundButton";
 import { RiAddLine, RiCloseLine, RiLinkedinBoxFill } from "@remixicon/react";
 import { foundingTeam, leadershipTeam } from "@/data/teamData";
@@ -11,7 +11,8 @@ const MemberCard = ({ member, onOpen }) => (
   <li className="group relative text-center">
     <div className={`relative aspect-9/10 overflow-hidden rounded-2xl ${portraitBg}`}>
       <div className="absolute inset-0 bg-blue opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      <Image
+      <SkeletonImage
+        data-img-effect
         src={member.img}
         alt={member.name}
         fill
@@ -114,7 +115,7 @@ const Team = () => {
           <div data-lenis-prevent className="max-h-[88svh] overflow-y-auto overscroll-contain p-5 md:p-10 grid md:grid-cols-[17rem_1fr] gap-6 md:gap-10 items-start">
             <div className="md:sticky md:top-0 max-md:grid max-md:grid-cols-[7rem_1fr] max-md:gap-4 max-md:items-center max-md:pr-10">
               <div className={`relative aspect-9/10 overflow-hidden rounded-2xl ${portraitBg}`}>
-                <Image src={member.img} alt={`Portrait of ${member.name}`} fill sizes="17rem" className="object-cover object-bottom" />
+                <SkeletonImage src={member.img} alt={`Portrait of ${member.name}`} fill sizes="17rem" className="object-cover object-bottom" />
               </div>
               <div className="md:mt-5">
                 <h3 id="member-name" className="text-[1.5rem]! text-blue">{member.name}</h3>

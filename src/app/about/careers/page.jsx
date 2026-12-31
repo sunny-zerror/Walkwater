@@ -108,8 +108,8 @@ const CareersPage = () => (
         </div>
 
         <div className="relative isolate overflow-hidden rounded-3xl bg-navy text-[#ffffff] text-center center flex-col min-h-[19rem] px-5 py-12">
-          <div data-img-effect className="absolute inset-0 -z-20">
-            <SkeletonImage src="/images/banners/write-to-us.webp" alt="Recruiter in a suit holding a pen over a document" fill sizes="94vw" className="object-cover object-[50%_30%]" />
+          <div className="absolute inset-0 -z-20">
+            <SkeletonImage data-img-effect src="/images/banners/write-to-us.webp" alt="Recruiter in a suit holding a pen over a document" fill sizes="94vw" className="object-cover object-[50%_30%]" />
           </div>
           <div className="absolute inset-0 -z-10 bg-navy/60" />
           <h2 className="page-title">Write to us at WalkWater</h2>
