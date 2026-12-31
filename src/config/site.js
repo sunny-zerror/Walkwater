@@ -154,7 +154,7 @@ export const siteRoutes = [
     path: "/industry/pharma-healthcare",
     label: "Pharma, Healthcare & Lifesciences",
     title: "Pharma, Healthcare & Lifesciences Executive Search",
-    description: "Executive search for pharma, biotech, genomics, lifesciences and healthcare organizations, from R&D heads to commercial leaders.",
+    description: "Executive search for pharma, biotech, genomics, life sciences and healthcare organizations, from R&D heads to commercial leaders.",
     img: "/images/banners/pharma-tablets.webp",
     priority: 0.9,
   },
