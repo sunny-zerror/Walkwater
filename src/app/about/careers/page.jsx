@@ -100,15 +100,15 @@ const CareersPage = () => (
         <div className="max-w-[60rem] mx-auto text-center">
           <h2 data-heading-effect className="section-title w-fit mx-auto text-blue">Work@WalkWater</h2>
           <div className="mt-5 space-y-3 [&>p]:leading-normal">
-            <p data-para-effect className="section-desc">WalkWater brings a refreshing approach to Executive Search and Talent Advisory, driven by experienced minds. We strive to provide a seamless ‘walk on water’ experience and our team takes pride in going the extra mile to delight our clients. PASSION is one of the core values of our company. We are always on the lookout for new ‘miracle workers’ to join our team.</p>
-            <p data-para-effect className="section-desc">The WalkWater team has a great attitude to work and life, and commitment to excel and solve client problems with high levels of integrity. The firm provides a great work environment, encourages a healthy work-life balance for our people, has flexible working hours, hybrid work model and a flexible leave policy. We treat our employees with respect and as partners where everyone has a voice and is considered integral to our success.</p>
-            <p data-para-effect className="section-desc">We are looking for top talent who want to be part of the journey that will provide accelerated responsibilities and learning in a high-performance environment. If you believe that you have the right attributes, we would love to know more about you.</p>
-            <p data-para-effect className="section-desc">Write to us at <MailLink email={careersEmail} /></p>
+            <p className="section-desc">WalkWater brings a refreshing approach to Executive Search and Talent Advisory, driven by experienced minds. We strive to provide a seamless ‘walk on water’ experience and our team takes pride in going the extra mile to delight our clients. PASSION is one of the core values of our company. We are always on the lookout for new ‘miracle workers’ to join our team.</p>
+            <p className="section-desc">The WalkWater team has a great attitude to work and life, and commitment to excel and solve client problems with high levels of integrity. The firm provides a great work environment, encourages a healthy work-life balance for our people, has flexible working hours, hybrid work model and a flexible leave policy. We treat our employees with respect and as partners where everyone has a voice and is considered integral to our success.</p>
+            <p className="section-desc">We are looking for top talent who want to be part of the journey that will provide accelerated responsibilities and learning in a high-performance environment. If you believe that you have the right attributes, we would love to know more about you.</p>
+            <p className="section-desc">Write to us at <MailLink email={careersEmail} /></p>
           </div>
         </div>
 
-        <div data-card className="relative isolate overflow-hidden rounded-3xl bg-navy text-[#ffffff] text-center center flex-col min-h-[19rem] px-5 py-12">
-          <div data-card-media className="absolute inset-0 -z-20">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-navy text-[#ffffff] text-center center flex-col min-h-[19rem] px-5 py-12">
+          <div data-img-effect className="absolute inset-0 -z-20">
             <SkeletonImage src="/images/banners/write-to-us.webp" alt="Recruiter in a suit holding a pen over a document" fill sizes="94vw" className="object-cover object-[50%_30%]" />
           </div>
           <div className="absolute inset-0 -z-10 bg-navy/60" />

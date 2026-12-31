@@ -1,14 +1,10 @@
 "use client";
 import { RiArrowRightLine, RiAddLine, RiCloseLine, RiLinkedinFill, RiFacebookFill } from "@remixicon/react";
 import Image from "next/image";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Button from "../common/Button";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
-gsap.registerPlugin(ScrollTrigger)
 
 const teamData = [
   {
@@ -95,44 +91,11 @@ const ModalWrapper = ({ isOpen, onClose, children }) => {
 };
 
 const Leadership = () => {
-  const containerRef = useRef(null);
   const [selectedLeader, setSelectedLeader] = useState(null);
   const activeLeader = teamData.find(m => m.id === selectedLeader);
 
-  useGSAP(() => {
-    gsap.to(".spin-ellipse-left", {
-      rotation: "+=360",
-      duration: 25,
-      repeat: -1,
-      ease: "none"
-    });
-
-    gsap.to(".spin-ellipse-right", {
-      rotation: "-=360",
-      duration: 25,
-      repeat: -1,
-      ease: "none"
-    });
-
-    let mm = gsap.matchMedia();
-    mm.add("(min-width: 768px)", () => {
-      gsap.to(".mem_card", {
-        transform: "translateX(0)",
-        opacity: 1,
-        stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".mem_card",
-          start: "top 80%",
-          toggleActions: "play none none reverse"
-        }
-      });
-    });
-    return () => mm.revert();
-  }, { scope: containerRef });
-
   return (
-    <div className="w-full bg-blue py-12 md:py-24 overflow-hidden relative" ref={containerRef}>
+    <div className="w-full bg-blue py-12 md:py-24 overflow-hidden relative">
       <div className="spin-ellipse-left w-[40vw] z-10 absolute left-[-15%] top-[-35%] rotate-45 aspect-square border opacity-20 border-white rounded-full center">
         <div className="size-5 rounded-full bg-blue border border-white absolute right-0 translate-x-2.5 "></div>
         <div className="size-5 rounded-full bg-blue border border-white absolute left-0 -translate-x-2.5 "></div>
@@ -154,7 +117,7 @@ const Leadership = () => {
             </h2>
           </div>
           <div className="  max-sm:mt-2 space-y-5">
-            <p data-para-effect className="section-desc text-white">
+            <p className="section-desc text-white">
               Led by industry veterans, our founding team combines deep expertise, strategic insight, and a shared vision to redefine leadership hiring.
             </p>
             <Button label={"Meet the Team"} theme="light" />
@@ -167,14 +130,15 @@ const Leadership = () => {
             <div
               key={member.id}
               onClick={() => setSelectedLeader(member.id)}
-              className="mem_card translate-x-full opacity-0 group cursor-pointer  rounded-xl  flex flex-col justify-between"
+              className="group cursor-pointer  rounded-xl  flex flex-col justify-between"
             >
               <div className="w-full aspect-[3/3.5] relative  bg-sky rounded-xl overflow-hidden mb-4">
                 <Image
+                  data-img-effect
                   src={member.img}
                   alt={member.name}
                   fill
-                  className="object-cover group-hover:scale-105 transition-all duration-500"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="flex justify-between items-center">

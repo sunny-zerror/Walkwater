@@ -57,9 +57,9 @@ const Insights = ({ insights }) => {
         >
           {insights.map((insight) => (
             <SwiperSlide key={insight.slug} className="h-auto!">
-              <article data-card className="relative h-full bg-[#ffffff] hover:bg-green rounded-2xl p-3 flex flex-col group transition-colors duration-300">
+              <article className="relative h-full bg-[#ffffff] hover:bg-green rounded-2xl p-3 flex flex-col group transition-colors duration-300">
                 <div className="relative aspect-867/450 rounded-xl overflow-hidden bg-placeholder">
-                  <div data-card-media className="absolute inset-0">
+                  <div data-img-effect className="absolute inset-0">
                     <SkeletonImage
                       src={insight.img}
                       fill
@@ -87,7 +87,7 @@ const Insights = ({ insights }) => {
         <SliderArrows swiper={swiper} atStart={edges.start} atEnd={edges.end} />
         </div>
 
-        <div data-card className="w-fit mx-auto">
+        <div className="w-fit mx-auto">
           <Button label="Explore Insights" href="/insights" theme="transparent" size="lg" className="border-white/50!" />
         </div>
       </div>

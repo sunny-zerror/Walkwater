@@ -58,7 +58,6 @@ const GlobalPresence = () => {
           {locations.map((loc) => (
             <a
               key={loc.id}
-              data-card
               href={loc.map}
               target="_blank"
               rel="noopener noreferrer"

@@ -52,7 +52,7 @@ const Testimonials = () => {
               <h2 data-heading-effect className="w-fit   text-blue">
                 Client Testimonials
               </h2>
-              <p data-para-effect className="section-desc text-body max-w-sm">
+              <p className="section-desc text-body max-w-sm">
                 Stories, feedback, and experiences from our clients.
               </p>
             </div>

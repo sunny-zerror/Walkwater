@@ -9,7 +9,6 @@ const IconTile = ({ title, desc, Icon, href }) => {
   return (
     <Tag
       {...(href ? { href } : {})}
-      data-card
       className="group flex flex-col justify-between gap-6 h-full min-h-[14rem] md:aspect-square rounded-2xl border border-line bg-tint p-5 md:p-6 transition-colors duration-300 hover:bg-green hover:border-green"
     >
       <span className="size-14 md:size-[4rem] shrink-0 rounded-full center bg-[#ffffff] text-blue transition-colors duration-300 group-hover:bg-[#ffffff]/20 group-hover:text-[#ffffff]">

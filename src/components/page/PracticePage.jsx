@@ -24,15 +24,15 @@ const cardsOf = (tab) =>
 const Block = ({ block }) => (
   <div className="space-y-8 md:space-y-10">
     {block.quote && (
-      <blockquote data-card className="max-w-[47rem] mx-auto text-center">
+      <blockquote className="max-w-[47rem] mx-auto text-center">
         <p className="section-desc md:text-[1.5rem]! font-bold! italic text-green">“{block.quote.text}”</p>
         <footer className="mt-2 text-slate">{block.quote.by}</footer>
       </blockquote>
     )}
     <TextBlock heading={block.heading} text={block.text} />
     {block.image && (
-      <div data-card className="relative max-w-[47rem] mx-auto aspect-842/402 rounded-2xl overflow-hidden bg-placeholder">
-        <div data-card-media className="absolute inset-0">
+      <div className="relative max-w-[47rem] mx-auto aspect-842/402 rounded-2xl overflow-hidden bg-placeholder">
+        <div data-img-effect className="absolute inset-0">
           <SkeletonImage src={block.image.src} alt={block.image.alt} fill sizes="(min-width: 768px) 60vw, 92vw" className="object-cover" />
         </div>
       </div>

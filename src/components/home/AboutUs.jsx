@@ -16,17 +16,17 @@ const AboutUs = () => (
         <h2 data-heading-effect className="section-title w-fit mx-auto text-blue">
           We are on a mission
         </h2>
-        <p data-para-effect className="section-desc mt-4 font-bold! italic text-green">
+        <p className="section-desc mt-4 font-bold! italic text-green">
           “To be a world-class Institution and Trusted Partner, fulfilling leadership needs of our clients, globally.”
         </p>
         <div className="mt-6 space-y-3">
           {paragraphs.map((text) => (
-            <p key={text} data-para-effect className="section-desc italic text-body">
+            <p key={text} className="section-desc italic text-body">
               {text}
             </p>
           ))}
         </div>
-        <div data-card className="mt-8 w-fit mx-auto">
+        <div className="mt-8 w-fit mx-auto">
           <Button label="Know More" href="/about/company" theme="solid" size="lg" />
         </div>
       </div>

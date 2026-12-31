@@ -9,12 +9,11 @@ const InsightCard = ({ insight, className = "", ...props }) => {
 
   return (
     <article
-      data-card
       className={`group relative h-full rounded-2xl border border-line bg-tint p-3 flex flex-col transition-colors duration-300 hover:bg-green hover:border-green focus-within:border-blue ${className}`}
       {...props}
     >
       <div className="relative aspect-296/227 rounded-xl overflow-hidden bg-placeholder">
-        <div data-card-media className="absolute inset-0">
+        <div data-img-effect className="absolute inset-0">
           <SkeletonImage
             src={insight.img}
             alt={insight.title}

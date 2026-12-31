@@ -6,7 +6,7 @@ export const MailLink = ({ email = siteConfig.contact.email }) => (
 );
 
 const ClosingLine = () => (
-  <p data-para-effect className="section-desc text-center">
+  <p className="section-desc text-center">
     To experience the WalkWater Way, write to us at <MailLink />
   </p>
 );

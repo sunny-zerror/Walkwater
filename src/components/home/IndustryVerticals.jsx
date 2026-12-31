@@ -121,7 +121,7 @@ const IndustryVerticals = () => {
 
       {/* DESKTOP STACK */}
       <div className="container h-fit! hidden md:block md:col-start-1 md:row-start-1 pt-(--card-top) pb-[calc(2*var(--u))]">
-        <div data-card className="flex flex-col gap-y-[calc(2*var(--u))]">
+        <div className="flex flex-col gap-y-[calc(2*var(--u))]">
           {data.map((item, i) => (
             <div key={i} className="slide sticky top-(--card-top) h-(--card-h) p-[calc(2.25*var(--u))] grid grid-cols-2 gap-x-10 lg:gap-x-16 bg-tint border border-line rounded-3xl">
               <div className={`min-h-0 flex flex-col gap-y-[calc(1.25*var(--u))] justify-between ${i % 2 === 0 ? "" : "order-2"}`}>
@@ -152,7 +152,6 @@ const IndustryVerticals = () => {
           {data.map((item, i) => (
             <div
               key={i}
-              data-card
               className="snap-center shrink-0 w-[80vw] h-auto"
             >
               <div className="bg-tint border border-line rounded-2xl w-full h-full flex flex-col overflow-hidden">

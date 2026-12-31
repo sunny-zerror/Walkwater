@@ -9,7 +9,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { navItems, recentInsights } from '@/data/navData';
 import Button from './Button';
-import { hasNavigated, heroIntroDone, markNavigated } from '@/utils/navigation';
+import { markNavigated } from '@/utils/navigation';
 
 // Reading pages have no photo behind the header, so the bar is white there from the start
 const plainPages = /^\/(insights\/(?!category\/)|case-studies\/)/;
@@ -164,7 +164,7 @@ const Header = () => {
     }, 150);
   };
 
-  // A new page starts with every menu closed
+  // A new page starts with every menu closed, and at the top
   const [menuPath, setMenuPath] = useState(pathname);
   if (menuPath !== pathname) {
     setMenuPath(pathname);
@@ -202,6 +202,12 @@ const Header = () => {
     }
   }, []);
 
+  // A page can also open part-way down (a link to a section, the back button) without a scroll event to say so
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setIsScrolled(window.scrollY > 30));
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+
   // Freeze the page (Lenis and native scroll) while the dropdown or mobile menu is open
   useEffect(() => {
     if (!isSheetOpen) return;
@@ -223,20 +229,8 @@ const Header = () => {
     };
   }, [isSheetOpen]);
 
-  useGSAP(() => {
-    const slideIn = () => gsap.to(headerRef.current, { transform: "translateY(0)", duration: 0.6, delay: 0.75, ease: "power3.out" })
-
-    // On a hard load of home, wait for the hero intro to finish; everywhere else slide straight in
-    if (pathname !== "/" || hasNavigated || heroIntroDone) {
-      slideIn()
-      return
-    }
-    window.addEventListener("hero-intro-done", slideIn, { once: true })
-    return () => window.removeEventListener("hero-intro-done", slideIn)
-  })
-
-  // Dropdown sheet: slides down with an expo ease and its items stagger in; closing plays it back
-  // (items out, then the sheet back up). Switching menus while open only re-staggers the items.
+  // Dropdown sheet: slides down with an expo ease while its items fade in; closing plays it back
+  // (items out, then the sheet back up). Switching menus while open only fades the new items in.
   useGSAP(() => {
     const sheet = sheetRef.current;
     if (!sheet) return;
@@ -258,11 +252,11 @@ const Header = () => {
       // Also when it was already opening: a quick move to the next menu has just stopped that slide
       gsap.to(sheet, { yPercent: 0, duration: d(0.7), ease: "expo.out" });
       gsap.fromTo(items,
-        { opacity: 0, y: "0.75rem" },
-        { opacity: 1, y: 0, duration: d(0.6), ease: "power3.out", stagger: d(0.05), delay: wasOpen ? 0 : d(0.15) }
+        { opacity: 0 },
+        { opacity: 1, duration: d(0.4), ease: "power2.out", delay: wasOpen ? 0 : d(0.15) }
       );
     } else if (wasOpen) {
-      gsap.to(items, { opacity: 0, y: "-0.5rem", duration: d(0.2), ease: "power2.in", stagger: { each: d(0.02), from: "end" } });
+      gsap.to(items, { opacity: 0, duration: d(0.2), ease: "power2.in" });
       // Quicker when a page is waiting for it
       const leaving = Boolean(leavingRef.current);
       gsap.to(sheet, { yPercent: -100, duration: d(leaving ? CLOSE_TIME / 1000 : 0.55), ease: "power3.inOut", delay: leaving ? 0 : d(0.12) });
@@ -274,7 +268,7 @@ const Header = () => {
       <header
         ref={headerRef}
         style={{ viewTransitionName: "site-header" }}
-        className="fixed top-0 left-0 -translate-y-full w-full z-200 flex flex-col"
+        className="fixed top-0 left-0 w-full z-200 flex flex-col"
         onMouseEnter={handleHeaderEnter}
         onMouseLeave={handleHeaderLeave}
         onClickCapture={closeThenOpen}

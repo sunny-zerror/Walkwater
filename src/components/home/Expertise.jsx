@@ -142,10 +142,7 @@ const Expertise = () => {
       [".left_3", ".right_3"],
     ];
 
-    gsap.set(sections.flat(), {
-      opacity: 0,
-      y: 50,
-    });
+    gsap.set(sections.flat(), { opacity: 0 });
 
     let activeIndex = -1;
 
@@ -167,26 +164,19 @@ const Expertise = () => {
         if (activeIndex !== -1) {
           gsap.to(sections[activeIndex], {
             opacity: 0,
-            y: self.direction === 1 ? -50 : 50,
             duration: 0.5,
             ease: "power2.out",
-            stagger: 0.15,
           });
         }
 
         // Show current
         gsap.fromTo(
           sections[index],
-          {
-            opacity: 0,
-            y: self.direction === 1 ? 50 : -50,
-          },
+          { opacity: 0 },
           {
             opacity: 1,
-            y: 0,
             duration: 0.5,
             ease: "power2.out",
-            stagger: 0.15,
           }
         );
 
@@ -202,7 +192,7 @@ const Expertise = () => {
           <h2 data-heading-effect className="w-fit    text-blue">Our Expertise</h2>
         </div>
         <div className=" max-sm:mt-2 space-y-5 ">
-          <p data-para-effect className="section-desc text-body">
+          <p className="section-desc text-body">
             Connecting organizations with exceptional leaders who strengthen teams, accelerate growth, and create lasting value.
           </p>
           <Button label={"Explore Our Expertise"} />

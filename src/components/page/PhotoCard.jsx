@@ -6,8 +6,8 @@ const shade = "absolute inset-0 -z-10 bg-linear-to-t from-navy from-5% via-navy/
 
 // Small photo with its title over it (Talent Advisory)
 export const PhotoTile = ({ title, img }) => (
-  <li data-card className="group relative isolate overflow-hidden rounded-2xl aspect-408/248 flex items-end p-5 md:p-7 bg-navy">
-    <div data-card-media className="absolute inset-0 -z-20">
+  <li className="group relative isolate overflow-hidden rounded-2xl aspect-408/248 flex items-end p-5 md:p-7 bg-navy">
+    <div data-img-effect className="absolute inset-0 -z-20">
       <SkeletonImage src={img} alt={title} fill sizes="(min-width: 768px) 30vw, 92vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
     </div>
     <div className={shade} />
@@ -20,11 +20,10 @@ export const PhotoTile = ({ title, img }) => (
 const CaseStudyCard = ({ study }) => (
   <CustomLink
     href={`/case-studies/${study.slug}`}
-    data-card
     aria-label={study.title}
     className="group relative isolate flex flex-col justify-between overflow-hidden rounded-2xl aspect-408/460 p-5 md:p-7 bg-navy text-[#ffffff] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-green"
   >
-    <span data-card-media className="absolute inset-0 -z-20">
+    <span data-img-effect className="absolute inset-0 -z-20">
       <SkeletonImage src={study.img} alt="" fill sizes="(min-width: 768px) 31vw, 84vw" className="object-cover" style={{ objectPosition: study.imgFocus }} />
     </span>
     <span className={shade} />

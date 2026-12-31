@@ -63,10 +63,9 @@ const SearchProcess = () => (
         {steps.map((step, i) => (
           <li
             key={step.title}
-            data-card
             className="group relative isolate overflow-hidden rounded-2xl min-h-[24rem] md:min-h-fit md:aspect-16/9 flex flex-col justify-between gap-8 p-5 md:p-7 bg-navy"
           >
-            <div data-card-media className="absolute inset-0 -z-20">
+            <div data-img-effect className="absolute inset-0 -z-20">
               <SkeletonImage
                 src={step.img}
                 alt={step.alt}

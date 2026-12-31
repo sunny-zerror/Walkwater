@@ -8,12 +8,11 @@ import { whenNear } from "@/utils/whenNear"
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
-// Headings marked data-heading-effect fade in letter by letter on scroll, and ripple on hover.
+// Headings marked data-heading-effect fade in letter by letter, once, on scroll.
 // data-heading-effect="words" reveals word by word (for long headings).
 const HeadingAnimation = () => {
   useGSAP(() => {
     const splits = []
-    const listeners = []
     const ctx = gsap.context(() => {})
     let active = true
     let stopWatching = () => {}
@@ -39,19 +38,9 @@ const HeadingAnimation = () => {
           trigger: el,
           // data-heading-start lets a section reveal its heading earlier
           start: el.dataset.headingStart || "top 85%",
-          toggleActions: "play none none reverse",
+          once: true,
         },
       })
-
-      const onMouseEnter = () => {
-        if (window.innerWidth < 1020) return
-        gsap.killTweensOf(split.chars)
-        gsap.timeline()
-          .to(split.chars, { opacity: 0.2, stagger: 0.03, duration: 0.15, ease: "power2.inOut" })
-          .to(split.chars, { opacity: 1, stagger: 0.03, duration: 0.25, ease: "power2.inOut" }, 0.08)
-      }
-      el.addEventListener("mouseenter", onMouseEnter)
-      listeners.push({ el, handler: onMouseEnter })
     }
 
     // Letters are measured, so wait for the font. If the page has changed by then, do nothing.
@@ -65,7 +54,6 @@ const HeadingAnimation = () => {
       active = false
       stopWatching()
       clearTimeout(timeout)
-      listeners.forEach(({ el, handler }) => el.removeEventListener("mouseenter", handler))
       ctx.revert()
       splits.forEach((split) => split.revert())
       document.querySelectorAll("[data-heading-effect]").forEach((el) => delete el.dataset.splitInitialized)

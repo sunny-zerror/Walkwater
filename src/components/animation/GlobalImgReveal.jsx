@@ -6,57 +6,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
+// Photos marked data-img-effect fade in once as they scroll into view. Opacity only: nothing moves.
 const GlobalImgReveal = () => {
   useGSAP(() => {
-
-    const ctx = gsap.context(() => {
-
-      const elements = gsap.utils.toArray("[data-img-effect]")
-
-      elements.forEach((el) => {
-
-        if (el.dataset.imgInitialized) return
-
-        el.dataset.imgInitialized = "true"
-
-        gsap.set(el, {
+    const mm = gsap.matchMedia()
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.utils.toArray("[data-img-effect]").forEach((el) => {
+        gsap.from(el, {
           opacity: 0,
-          scale: 1.2,
-          willChange: "transform, opacity",
-        })
-
-        gsap.to(el, {
-          opacity: 1,
-          scale: 1,
-          duration: 1.2,
-          ease: "power3.out",
-
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
+          duration: 0.8,
+          ease: "power1.out",
+          scrollTrigger: { trigger: el, start: "top 90%", once: true },
         })
       })
-
     })
-
-    const timeout = setTimeout(() => {
-      ScrollTrigger.refresh()
-    }, 300)
-
-    return () => {
-      clearTimeout(timeout)
-
-      document
-        .querySelectorAll("[data-img-effect]")
-        .forEach((el) => {
-          delete el.dataset.imgInitialized
-        })
-
-      ctx.revert()
-    }
-
+    return () => mm.revert()
   })
 
   return null

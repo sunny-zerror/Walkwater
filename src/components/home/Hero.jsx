@@ -1,14 +1,12 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap'
-import ScrollTrigger from 'gsap/dist/ScrollTrigger'
 import { useGSAP } from '@gsap/react';
 import { hasNavigated, finishHeroIntro } from '@/utils/navigation';
 import AutoplayVideo from '../common/AutoplayVideo';
 import PageReady from '../common/PageReady';
 import { RiVolumeMuteLine, RiVolumeUpLine } from '@remixicon/react';
 import Image from 'next/image';
-gsap.registerPlugin(ScrollTrigger)
 
 const LOADER_LINE = "India's Fastest-Growing Leadership Search and Talent Advisory Firm"
 
@@ -169,17 +167,6 @@ const Hero = () => {
         gsap.set(choiceRef.current, { autoAlpha: 1 })
       })
     }
-
-    gsap.to(videoRef.current, {
-      yPercent: 30,
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      }
-    })
   })
 
   useEffect(() => {
@@ -244,7 +231,7 @@ const Hero = () => {
   return (
     <>
       <PageReady />
-      <div ref={loaderRef} className='PageTransition fixed inset-0 w-full h-svh z-1000 pointer-events-none overflow-hidden'>
+      <div ref={loaderRef} className='PageTransition fixed inset-0 w-full h-svh z-1000 overflow-hidden'>
         {/* Logo first: a gradient wipe reveals it from left to right before the line */}
         <div className="absolute inset-0 flex items-center justify-center z-20 motion-reduce:hidden">
           <div

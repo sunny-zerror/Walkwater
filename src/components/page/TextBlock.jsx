@@ -12,7 +12,7 @@ const TextBlock = ({ heading, text = [], className = "max-w-[47rem]", level = 2,
       )}
       <div className="space-y-3">
         {text.map((paragraph, i) => (
-          <p key={i} data-para-effect className={large ? "section-desc leading-normal!" : "page-text"}>{paragraph}</p>
+          <p key={i} className={large ? "section-desc leading-normal!" : "page-text"}>{paragraph}</p>
         ))}
       </div>
     </div>

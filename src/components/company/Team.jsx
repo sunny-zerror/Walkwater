@@ -8,7 +8,7 @@ import { foundingTeam, leadershipTeam } from "@/data/teamData";
 const portraitBg = "bg-linear-to-b from-green/20 from-15% to-green";
 
 const MemberCard = ({ member, onOpen }) => (
-  <li data-card className="group relative text-center">
+  <li className="group relative text-center">
     <div className={`relative aspect-9/10 overflow-hidden rounded-2xl ${portraitBg}`}>
       <div className="absolute inset-0 bg-blue opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       <Image
@@ -92,7 +92,7 @@ const Team = () => {
 
         {groups.map((group) => (
           <div key={group.label} className="mt-10 md:mt-14 first-of-type:mt-8">
-            <h3 data-para-effect className="text-[1.5rem]! text-center text-green">{group.label}</h3>
+            <h3 className="text-[1.5rem]! text-center text-green">{group.label}</h3>
             <ul className="mt-6 md:mt-8 grid grid-cols-2 md:grid-cols-4 gap-x-grid gap-y-10">
               {group.members.map((person) => (
                 <MemberCard key={person.name} member={person} onOpen={open} />

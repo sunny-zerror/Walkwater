@@ -5,8 +5,8 @@ export const markNavigated = () => {
   hasNavigated = true;
 };
 
-// True once the home hero intro (text loader + curtain) has finished; the header waits for it
-export let heroIntroDone = false;
+// True once the home hero intro (text loader + curtain) has finished
+let heroIntroDone = false;
 
 export const finishHeroIntro = () => {
   if (heroIntroDone) return;

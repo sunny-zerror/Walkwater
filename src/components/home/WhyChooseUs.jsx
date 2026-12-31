@@ -54,9 +54,9 @@ const WhyChooseUs = () => {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-[8fr_9fr] gap-x-[4.5rem] gap-y-8">
-          {/* Photos are stacked; the active one fades in while settling from a slight zoom.
+          {/* Photos are stacked; the active one fades in.
               On desktop the frame has no height of its own, so it always matches the reasons beside it */}
-          <div data-card className="relative aspect-square md:aspect-auto overflow-hidden rounded-2xl bg-placeholder">
+          <div className="relative aspect-square md:aspect-auto overflow-hidden rounded-2xl bg-placeholder">
             {reasons.map((item, i) => (
               <SkeletonImage
                 key={item.title}
@@ -64,7 +64,7 @@ const WhyChooseUs = () => {
                 alt={item.alt}
                 fill
                 sizes="(min-width: 768px) 45vw, 92vw"
-                className={`object-cover transition-[opacity,scale] duration-1000 ease-out ${shown === i ? "opacity-100 scale-100" : "opacity-0 scale-110"}`}
+                className={`object-cover transition-opacity duration-700 ease-out ${shown === i ? "opacity-100" : "opacity-0"}`}
               />
             ))}
           </div>
@@ -75,7 +75,6 @@ const WhyChooseUs = () => {
               return (
                 <div
                   key={item.title}
-                  data-card
                   className={`border-white/25 ${i > 0 ? "pt-8 md:pt-10" : ""} ${i < reasons.length - 1 ? "border-b pb-8 md:pb-10" : ""}`}
                 >
                   <h3 className="h5">
